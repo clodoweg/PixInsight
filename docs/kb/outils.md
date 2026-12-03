@@ -533,7 +533,7 @@ Paramètres
 
 Méthode
 
-1. Galaxies : L en linéaire (SXT_L_lineaire, sans image d'étoiles) ; RGB étiré par MAS avec ses étoiles, puis SXT_RGB_etire (Unscreen coché) : RGB_stars sort déjà étirée, remise à la fin (Etoiles_screen).
+1. Galaxies : L en linéaire (SXT_L_lineaire ; image d'étoiles L_stars gardée depuis le 3 décembre 2026, pour Etoiles_L) ; RGB étiré par MAS avec ses étoiles, puis SXT_RGB_etire (Unscreen coché) : RGB_stars sort déjà étirée, remise à la fin (Etoiles_screen).
 2. Narrowband : le plus tôt possible en linéaire, après BXT (RC Astro) ; étire ensuite fond et étoiles séparément.
 3. Recombinaison en mode screen à la fin.
 
@@ -865,6 +865,26 @@ Paramètres
 - **Formules prêtes** : Foraxx, réduction d'étoiles, continuum : voir les sections dédiées
 
 ### Étoiles
+#### Etoiles_L (script de la fiche, galaxies, 3 décembre 2026)
+Netteté des étoiles de L donnée aux étoiles RGB. Demande de l'utilisateur : « mes étoiles sur les LRGB ou HaRGB sont un peu flou », puis choix C « en plus », au chemin principal, LRGB et LHaRGB.
+
+**À régler :**
+
+- **Part de L** : 0,5 (0 = étoiles RGB seules ; 0,7 = plus net)
+- **Saturation (LRGB)** : 0,5 (neutre ; 0,40 si les étoiles pâlissent)
+- **Étirement de L_stars** : automatique (même luminosité moyenne que RGB_stars) ; sinon amount 6 (courbe de Star Stretch)
+
+  * Anneau blanc ou coloré autour des étoiles → Part de L 0,3.
+  * Cœurs blanchis → Part de L 0,3 ou Saturation 0,40.
+  * Étoiles RGB seules voulues → saute l'icône, ou Ctrl+Z sur RGB_stars.
+
+**Détails, explications et sources**
+
+1. Cause du flou (analyse du 3 décembre 2026, image Arp 271 de l'utilisateur, réduite) : étoiles rondes partout, mais molles à côté des petites galaxies nettes. Les étoiles finales venaient du RGB seul (BXT Sharpen Stars 0,25, NXT 0,80 en linéaire, étirement MAS avec étoiles) ; L, plus nette, perdait ses étoiles (SXT_L_lineaire sans image d'étoiles) ; toute l'accentuation (BXT sur L, Sharp_MMT, HDRMT) ne touche que l'image sans étoiles.
+2. SXT_L_lineaire crée L_stars (linéaire, Unscreen décoché). Etoiles_L (E##, juste avant Etoiles_screen ; aussi dans R_C_Etoiles_fond_rapide et T_Turbo_fin) : L_stars étirée par y = 3^a·x / ((3^a − 1)·x + 1), a choisi par dichotomie pour que la moyenne de L_stars étirée égale la moyenne de la luminance Rec. 709 de RGB_stars (une ligne sur h/1200) ; luminance mélangée partL × L + (1 − partL) × Y(RGB) (PixelMath exécuté sur L_stars, image cachée) ; LRGBCombination (L seule, mL 0,5, mc = saturation, sans réduction de bruit) sur une copie de RGB_stars puis recopie (cwApplyOnCopy, Ctrl+Z) ; L_stars fermée.
+3. Reprend l'ancien script Etoiles_LRGB.js (2 octobre 2026, supprimé le 5 octobre) : même mélange, mais étirement calé sur RGB_stars (étirées par MAS, plus par Star Stretch). C_H_dans_L (LHaRGB) ferme HaNB_stars créée par le même SXT.
+4. Sources : forum AstroBin (luminance de l'image d'étoiles donnée aux étoiles couleur avant le screen ; étoiles de L parfois gonflées) ; rubrique « Étoiles et finition » de `../sources.md`. Non vérifié : partL 0,5, étirement automatique par la moyenne, pas encore testé dans PixInsight.
+
 #### Star Stretch (SetiAstro)
 GRATUIT
 

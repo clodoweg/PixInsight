@@ -76,6 +76,8 @@ SCRIPTS = {
     'Fond_desature': ('$PXI_SRCDIR/scripts/clodoweg/Fond_desature.js', '', [('debut', '0.03'), ('fin', '0.15'), ('violetFin', '0.30'), ('flou', '3')], L_DRAG),
     'Fond_auto': ('$PXI_SRCDIR/scripts/clodoweg/Fond_auto.js', '', [('cible', '0.12'), ('tolerance', '0.005'), ('grille', '8')], L_DRAG),
     'Nettoyage_sans_etoiles': ('$PXI_SRCDIR/scripts/clodoweg/Nettoyage_sans_etoiles.js', '', [('etoiles', 'RGB_stars'), ('seuilBas', '0.05'), ('seuilHaut', '0.12'), ('etendue', '25'), ('passes', '3'), ('protege', '0.08'), ('structure', '0.15'), ('compact', '0.05'), ('tresBrillant', '0.05'), ('etendue2', '80'), ('gain', '3'), ('gain2', '8'), ('afficherMasque', 'false')], L_DRAG),
+    # P7 galaxies (demande de l'utilisateur, 3 décembre 2026 : étoiles floues, elles venaient du RGB seul) : luminance de L_stars mélangée à RGB_stars, avant Etoiles_screen
+    'Etoiles_L': ('$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js', '', [('etoilesL', 'L_stars'), ('etoilesRGB', 'RGB_stars'), ('auto', 'true'), ('amount', '6'), ('partL', '0.5'), ('saturation', '0.5'), ('fermerL', 'true')], L_DRAG),
     'Saturation_grosses': ('$PXI_SRCDIR/scripts/clodoweg/Saturation_grosses.js', '', [('vue', 'RGB_stars'), ('taille', '7'), ('seuil', '0.15'), ('etendue', '12'), ('passes', '1')], L_DRAG),   # option P4 : courbe de saturation de l'utilisateur sur les grosses étoiles seulement (demande de l'utilisateur)
     'Etoiles_grosses': ('$PXI_SRCDIR/scripts/clodoweg/Etoiles_grosses.js', '', [('taille', '7'), ('seuil', '0.15'), ('etendue', '12'), ('force', '0.80'), ('afficherMasque', 'false')], L_DRAG),   # demande de l'utilisateur : réduire seulement les grosses étoiles
     'Export_TIFF': ('$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js', '', [('nom', ''), ('suffixe', ''), ('dossier', ''), ('icc', 'true'), ('dialogue', 'false')], L_DRAG),   # sans fenêtre (13 novembre 2026 : fenêtre vide bloquante)   # plus aucune vue fermée (demande de l'utilisateur)
@@ -254,18 +256,18 @@ RAPIDE = {'Gradient_auto_graxpert_rapide', 'C_Ha_RGB_rapide', 'C_Lineaire_rapide
 RAPIDE_NOTE = {
     'LRGB': {1: "MODE RAPIDE (galaxies) : dans chaque colonne, une icône R_ remplace les étapes du chemin principal qu'elle cite ; sans icône R_, chemin principal. Ordre (étoiles gardées jusqu'à LRGB) : R_C_Preparation_rapide ; R_Gradient_auto_rapide ; R_Lineaire_rapide (RGB et L) ; GHS_1_premier, GHS_2_contraste, GHS_3_fond sur L ; R_C_RGB_etire_rapide sur RGB ; R_C_LRGB_rapide (LRGB sans étoiles) ; finition. Phase 1 : R_C_Preparation_rapide (double-clic puis Apply Global) à la place de LinearPatternSubtraction, Renommer_auto, Combinaison_RGB et Solver_auto",
              2: "R_Gradient_auto_rapide à la place de toute la phase 2 : GradientCorrection sur toutes les images ouvertes (l'astrométrie est déjà faite par R_C_Preparation_rapide)",
-             3: "R_Lineaire_rapide (double-clic puis Apply Global) à la place de C_RGB_lineaire et C_L_lineaire : lance C_RGB_lineaire sur RGB puis C_L_lineaire sur L ; les deux restent linéaires, avec leurs étoiles",
+             3: "R_Lineaire_rapide (double-clic puis Apply Global) à la place de C_RGB_lineaire et C_L_lineaire : lance C_RGB_lineaire sur RGB puis C_L_lineaire sur L ; les deux restent linéaires ; RGB avec étoiles, L sans étoiles (L_stars gardée pour Etoiles_L)",
              4: "GHS_1_premier sur L sans étoiles (chemin principal, à régler), puis GHS_2_contraste et GHS_3_fond (chemin principal) sur L ; R_C_RGB_etire_rapide sur RGB (MAS avec étoiles, SXT Unscreen qui crée RGB_stars, SCNR vert sur RGB_stars, GHS fond)",
              5: "R_C_LRGB_rapide sur RGB sans étoiles (L sans étoiles ouverte) à la place de LRGB_ajout_L : L ajoutée (Saturation 0,5)",
              6: "R_C_Fin_rapide sur l'image sans étoiles après LRGB_ajout_L (ou R_C_LRGB_rapide) : HDRMT à 30 %, masque, Courbes, LHE, LHE_fin, Sharp_MMT, masque retiré, NXT_final 0,40 en un seul conteneur (= HDRMT_30, C_Finition, C_Sharp_MMT et NXT_final)",
-             7: "R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur"},
+             7: "R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, netteté de L donnée aux étoiles RGB (Etoiles_L), étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur"},
     'LHA': {1: "MODE RAPIDE (galaxies) : dans chaque colonne, une icône R_ remplace les étapes du chemin principal qu'elle cite ; sans icône R_, chemin principal. Ordre : R_C_Preparation_rapide ; R_Gradient_auto_rapide ; R_Lineaire_rapide (RGB, L et H), Continuum_auto, H_dans_RGB, C_RGB_bruit (étoiles gardées) ; GHS_1_premier, GHS_2_contraste, GHS_3_fond sur L ; R_C_RGB_etire_rapide sur RGB ; R_C_LRGB_rapide (LRGB sans étoiles) ; finition. Phase 1 : R_C_Preparation_rapide (double-clic puis Apply Global) à la place de LinearPatternSubtraction, Renommer_auto, Combinaison_RGB et Solver_auto",
             2: "R_Gradient_auto_rapide à la place de toute la phase 2 : GradientCorrection sur toutes les images ouvertes (R et H compris, pour le continuum) ; l'astrométrie est déjà faite par R_C_Preparation_rapide",
             3: "R_C_P3_rapide glissé sur RGB à la place de E10 à E13 : BXT Correct Only, SPCC, BXT sur RGB ; BXT_L_H sur L et H, NXT_L et SXT_L_lineaire sur L ; puis chemin principal : E14_Continuum_auto (fenêtre), R_C_Ha_RGB_rapide glissé sur RGB (ou E15 à E17) ; T_Turbo_debut fait P1 à P3 jusqu'à E13",
             4: "GHS_1_premier sur L sans étoiles (chemin principal, à régler), puis GHS_2_contraste et GHS_3_fond (chemin principal) sur L ; R_C_RGB_etire_rapide sur RGB (MAS avec étoiles, SXT Unscreen qui crée RGB_stars, SCNR vert sur RGB_stars, GHS fond)",
             5: "R_C_LRGB_rapide sur RGB sans étoiles (L sans étoiles ouverte) à la place de LRGB_ajout_L : L ajoutée (Saturation 0,5)",
             6: "R_C_Fin_rapide sur l'image sans étoiles après LRGB_ajout_L (ou R_C_LRGB_rapide) : HDRMT à 30 %, masque, Courbes, LHE, LHE_fin, Sharp_MMT, masque retiré, NXT_final 0,40 en un seul conteneur (= HDRMT_30, C_Finition, C_Sharp_MMT et NXT_final)",
-            7: "R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur"}}
+            7: "R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, netteté de L donnée aux étoiles RGB (Etoiles_L), étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur"}}
 
 # Narrowband (demande de l'utilisateur, 8 octobre 2026) : rapides faits phase par phase ; les autres phases gardent le chemin principal
 _NB_RAP1 = ("MODE RAPIDE (nébuleuses, en cours) : dans chaque colonne, une icône R_ remplace les étapes du chemin principal qu'elle cite ; sans icône R_, chemin principal. Ordre : R_C_Preparation_rapide, R_Gradient_auto_rapide, R_C_Lineaire_rapide (ou les trois en un : T_Turbo_debut), puis chemin principal à partir de la phase 4. "
@@ -890,7 +892,7 @@ D_MAS = ("MultiscaleAdaptiveStretch sur le RGB LINÉAIRE, AVEC ses étoiles (dem
          "Ensuite SXT_RGB_etire (Unscreen), puis GHS_3_fond sur le RGB sans étoiles (SP = HP = 0,12) pour le même fond que L.")
 D_SXT_RGB_ETIRE = ("StarXTerminator sur le RGB ÉTIRÉ par MAS, Unscreen COCHÉ (image étirée, RC Astro), Generate star image coché : RGB sans étoiles + RGB_stars (étoiles étirées, couleur gardée). "
                    "Garde RGB_stars ouverte jusqu'à Etoiles_screen (fin de phase 7). CONTRÔLE à 100 % : pas de morceaux de galaxie (nœuds HII, amas) dans RGB_stars, pas de halos restés.")
-D_SXT_L_LIN = ("StarXTerminator sur L LINÉAIRE (dernière étape de C_L_lineaire), Unscreen décoché, sans image d'étoiles : L sans étoiles pour les GHS (les étoiles viendront du RGB). "
+D_SXT_L_LIN = ("StarXTerminator sur L LINÉAIRE (dernière étape de C_L_lineaire), Unscreen décoché : L sans étoiles pour les GHS ; image d'étoiles L_stars gardée (linéaire), pour Etoiles_L en phase 7 (netteté de L donnée aux étoiles RGB ; demande de l'utilisateur, 3 décembre 2026). "
                "CONTRÔLE : nœuds HII et amas compacts des bras gardés dans L (sinon masque noir sur la zone, ou baisse le retrait).")
 def mas():
     # MultiscaleAdaptiveStretch : réglages donnés par l'utilisateur ; version 256 confirmée (l'icône se charge, retour de l'utilisateur)
@@ -967,7 +969,7 @@ lrgb = pre_block() + [rgb_comb_item(), (solver_container(), ''), (solver_seul(),
     # LRGB (demande de l'utilisateur, 5 octobre 2026) : SXT linéaire sur L, GHS sur L sans étoiles ; MAS sur RGB avec étoiles puis SXT Unscreen ; LRGB sans étoiles
     (M.nxt('NXT_RGB', 0.80, 1), "NoiseXTerminator sur RGB (linéaire, AVEC ses étoiles : SXT vient après LRGB) : Denoise 0,80 (0,70 à 0,90), Detail 0,15. Toujours après BXT. Fonctionne en linéaire ou après étirement (RC Astro)." + NXT_C),
     (M.nxt('NXT_L', 0.60, 1), "NoiseXTerminator sur L (linéaire) : Denoise 0,60 (0,50 à 0,70) pour garder le détail fin." + NXT_C),
-    (M.instance('StarXTerminator', 'SXT_L_lineaire', {'output_stars': False, 'unscreen': False, 'remove_reflections': True}), D_SXT_L_LIN),
+    (M.instance('StarXTerminator', 'SXT_L_lineaire', {'output_stars': True, 'unscreen': False, 'remove_reflections': True}), D_SXT_L_LIN),
 ] + lum_block() + [
     (M.instance('LRGBCombination', 'LRGB_ajout_L', {'mL': '0.500', 'mc': '0.500', 'noiseReduction': True}, post=M.lrgb_post),
      "LRGBCombination sur les images étirées SANS étoiles (demande de l'utilisateur : L sans étoiles par SXT_L_lineaire, RGB sans étoiles par SXT_RGB_etire) : seul L activé (renomme ta luminance 'L'), glisse le triangle sur le RGB. Lightness 0,5 ; Saturation 0,5 (réglage de l'utilisateur ; plus bas = plus saturé) ; Chrominance noise reduction cochée. Couleurs délavées : L trop claire par rapport au RGB, étire-la moins. CONTRÔLE après combinaison (sonde 15x15) : cœur de galaxie R >= G, nettement au-dessus de B ; bras B au-dessus de R ; régions HII R > B > G ; fond R = G = B. Couleurs criardes ou bruit coloré : remonte Saturation (plus haut = moins saturé), NXT sur le RGB. Régions HII peu visibles : normal en LRGB pur, passe en LHaRGB. Les étoiles (RGB_stars) reviennent en phase 7."),
@@ -1006,7 +1008,7 @@ lhargb = pre_block() + [rgb_comb_item(),   # R fermée comme en LRGB : Continuum
     (fermer('Fermer_continuum', 'H, HaNB'), ''),   # R fermée dès Combinaison_RGB (demande de l'utilisateur, 8 octobre 2026)
       # icône à part après C_RGB_bruit (demande de l'utilisateur) ; H_dans_L éventuel fait avant
     (M.nxt('NXT_L', 0.60, 1), "NoiseXTerminator sur L (linéaire, après BXT_L_H et H_dans_L éventuel) : Denoise 0,60." + NXT_C),
-    (M.instance('StarXTerminator', 'SXT_L_lineaire', {'output_stars': False, 'unscreen': False, 'remove_reflections': True}), D_SXT_L_LIN),
+    (M.instance('StarXTerminator', 'SXT_L_lineaire', {'output_stars': True, 'unscreen': False, 'remove_reflections': True}), D_SXT_L_LIN),
 ] + lum_block() + [
     (M.instance('LRGBCombination', 'LRGB_ajout_L', {'mL': '0.500', 'mc': '0.500', 'noiseReduction': True}, post=M.lrgb_post),
      "LRGBCombination sur les images étirées SANS étoiles (demande de l'utilisateur : L sans étoiles par SXT_L_lineaire, RGB sans étoiles par SXT_RGB_etire) : seul L activé (renomme ta luminance 'L'), glisse le triangle sur le RGB. Lightness 0,5 ; Saturation 0,5 (réglage de l'utilisateur ; plus bas = plus saturé) ; Chrominance noise reduction cochée. Couleurs délavées : L trop claire par rapport au RGB, étire-la moins. CONTRÔLE (sonde 15x15) : cœur de galaxie jaune (R >= G >> B), bras bleus, régions HII roses et bien visibles grâce au H (R > B > G), fond R = G = B. Compare avec la copie LRGB sans H : seules les régions HII doivent changer ; cœur rougi : continuum mal soustrait (Continuum_auto en Starless) ou w trop fort. Les étoiles (RGB_stars) reviennent en phase 7."),
@@ -1259,6 +1261,8 @@ for _st in (lrgb, lhargb):
         _it = pick(_st, _b)
         _st.remove(_it)
         insert_before(_st, 'Etoiles_screen', [_it])
+    # Etoiles_L (demande de l'utilisateur, 3 décembre 2026 : chemin principal, LRGB et LHaRGB) : netteté de L_stars donnée à RGB_stars, juste avant Etoiles_screen
+    insert_before(_st, 'Etoiles_screen', [(script('Etoiles_L', ''), '')])
 # options P7 Temperature_PS_5 et Temperature_PS_10 (narrowband, puis LRGB et LHaRGB : « oui » ; demande de l'utilisateur, 11 novembre 2026), juste avant ICC_sRGB et les exports
 for _st in (rgbsho, sho, hoo, lrgb, lhargb):
     insert_before(_st, 'ICC_sRGB', [(script('Temperature_PS_5', ''), ''), (script('Temperature_PS_10', ''), '')])
@@ -1269,7 +1273,8 @@ def fin_rapide_items(steps, boost=False):
     i6 = (list(hdrmt_items('0.3')) + sous_masque([pick(steps, b)[0] for b in ('Courbes', 'LHE', 'LHE_fin')])
           + [pick(steps, 'Masque_L')[0], script('Sharp_MMT', '')] + [pick(steps, b)[0] for b in ('Masque_retirer', 'NXT_final')])   # Sharp_MMT sous le masque (demande de l'utilisateur)
     # boost (galaxies, demande de l'utilisateur, 21 octobre 2026) : Boost_final (étapes à plat) après Etoiles_screen, avant NXT_dernier
-    i7 = ([pick(steps, b)[0] for b in ('Fond_desature', 'Fond_auto', 'Etoiles_screen')]
+    _et7 = ('Fond_desature', 'Fond_auto', 'Etoiles_L', 'Etoiles_screen') if any(it[0] == 'Etoiles_L' for it, d in steps) else ('Fond_desature', 'Fond_auto', 'Etoiles_screen')   # Etoiles_L : galaxies (3 décembre 2026)
+    i7 = ([pick(steps, b)[0] for b in _et7]
           + (boost_final_items() if boost else []) + [pick(steps, b)[0] for b in ('NXT_dernier', 'Export_TIFF')])   # Export_TIFF en dernier (demande de l'utilisateur)
     return i6, i7
 
@@ -1387,7 +1392,7 @@ for _st in (rgbsho, sho):
     insert_after(_st, 'NBN_SHO', [(cont('C_Palette_rapide', [lineaire_rapide('SHO_simple>H ; NBN_SHO*>SHO_etire')]), '')])   # S, H, O gardés ouverts (demande de l'utilisateur, 8 octobre 2026)
 # LHaRGB seul (demande de l'utilisateur, 24 novembre 2026 : HaNB garde des résidus d'étoiles ; « oui » à un conteneur) :
 # Opt_C_H_dans_L, Apply Global : Lineaire_auto lance E13_SXT_L_lineaire sur HaNB puis Opt_H_dans_L sur L
-insert_after(lhargb, 'H_dans_L', [(cont('C_H_dans_L', [lineaire_rapide('SXT_L_lineaire>HaNB ; Opt_H_dans_L*>L')]), '')])
+insert_after(lhargb, 'H_dans_L', [(cont('C_H_dans_L', [lineaire_rapide('SXT_L_lineaire>HaNB ; Opt_H_dans_L*>L'), fermer('Fermer_HaNB_stars', 'HaNB_stars')]), '')])   # SXT_L_lineaire crée aussi HaNB_stars (3 décembre 2026) : fermée
 insert_after(rgbsho, 'Fermer_RGB', [(cont('C_RGB_etoiles_rapide', [lineaire_rapide('MAS*>RGB ; SXT_RGB_etire>RGB'), script('SCNR_etoiles_vert', ''), fermer('Fermer_RGB', 'RGB')]), '')])
 # RGB + SHO, continuum (demande de l'utilisateur, 8 octobre 2026 : « il faut pouvoir gerer le continuum aussi » ; choix : nettoyer H, O, S par le RGB,
 # RGB + SHO seulement) : options P3 avant Combinaison_SHO ; ContinuumSubtraction.js (SetiAstro, code 1.3.5 lu) accepte Ha, OIII, SII et un RGB

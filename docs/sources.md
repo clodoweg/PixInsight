@@ -280,6 +280,12 @@ Légende :
 - Réglages Star Stretch (Stretch Amount, Color Boost) : rubrique Scripts (code SetiAstro) et fiche Star Stretch.
 - Lecture sur le halo (cœur saturé), variété des couleurs, contrôles après recombinaison (couleur identique à l'image d'étoiles seule, anneaux sombres, halos, taille, fond) : pratique de la fiche, sans chiffre sourcé ; la page l'indique.
 
+- Etoiles_L (3 décembre 2026, LRGB et LHaRGB, chemin principal P7). Demandes de l'utilisateur : « je trouve que mes étoiles sur les LRGB ou HaRGB sont un peu flou suite a mon traitement », puis « Je pense que je préfère faire le C, mais sans retirer tout ce qui est deja fait. ca le fait en plus pour le rajouter aux étoiles à la fin », « si ca me plait pas dans le worklflow je peux toujours decider de ne garder que létoile RGB? », « 1 en chemin principal, 2 les deux ».
+  - Forum — [AstroBin, StarXTerminator, « an excellent method of blending rgb stars with a narrowband image »](https://ssr.app.astrobin.com/forum/topic/44389/russell-croman-astrophotography-starxterminator/an-excellent-method-of-blending-rgb-stars-with-a-narrowband-image) *(résumé)* : luminance de l'image d'étoiles appliquée aux étoiles couleur avant le mélange en screen (décrit pour le narrowband).
+  - Forum — [AstroBin, « Adding L data to RGB data in PixInsight »](https://app.astrobin.com/forum/topic/211402/processing/adding-l-data-to-rgb-data-in-pixinsight) *(résumé)* : certains gardent les étoiles RGB car les étoiles de L paraissent gonflées ; LRGBCombination sur images étirées seulement. D'où la part de L réglable et le Ctrl+Z.
+  - Raisonnement de la fiche (ancien Etoiles_LRGB.js, 2 octobre 2026) : mélange à 50 % pour limiter le blanchiment des cœurs et les anneaux ; étirement de L_stars calé sur la luminosité moyenne de RGB_stars (déduction).
+  - Non vérifié : partL 0,5 et saturation 0,5 ; étirement automatique par la moyenne ; référence de canal `RGB_stars[0]` dans PixelMath exécuté sur L_stars ; aucun essai dans PixInsight.
+
 ## Étoiles en LHaRGB
 
 - Officiel — [PixInsight, notes de traitement Ha de M31](https://pixinsight.com/examples/M31-Ha/) : la soustraction du continuum abîme toujours un peu les étoiles, les PSF ne pouvant pas coïncider ; étoiles restaurées à partir de poses rouges.
@@ -489,6 +495,8 @@ Narrowband, sources récentes :
 - Tutoriel — [Warren Keller, masterclass d'étirement 2026](https://app.telescope.live/en/tutorials/217/2026-pixinsight-stretching-masterclass) et [NBN](https://app.telescope.live/en/tutorials/98/exploring-pixinsight-narrowband-normalization-techniques) : sans réglages chiffrés lisibles.
 
 ## Non vérifié
+
+- Etoiles_L (3 décembre 2026) : part de L 0,5, saturation 0,5, étirement automatique de L_stars par la moyenne, syntaxe `RGB_stars[0]` dans PixelMath ; pas encore testé dans PixInsight (voir « Standard des étoiles LRGB »).
 
 - Veille du 21 novembre 2026 : date exacte du retrait GraXpert et retrait éventuel des scripts GraXpert de la Toolbox ; bugs 1.9.6 signalés (MLDenoise build 1719 sous Windows, StarDetector selon le nombre de threads, modules perdus après mise à jour, scripts SetiAstro en 1.9.6) ; effet réel du correctif LHE ; détail de SRGC (SASpro 1.24.0) ; Camera Raw 19 / Photoshop 28 (presse) ; formules de Wainwright (une source) ; BXT en accentuation non linéaire (Brecher, contraire à l'usage RC Astro) ; index Gaia DR4 pour PixInsight.
 

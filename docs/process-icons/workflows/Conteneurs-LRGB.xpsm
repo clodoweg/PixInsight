@@ -2218,7 +2218,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       </instance>
    </instance>
    <instance class="ProcessContainer" id="E09_C_L_lineaire_instance">
-      <description>LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;CONTENEUR : BXT_L, NXT_L, SXT_L_lineaire.&#10;&#10;SUR : le master L, linéaire, gradient retiré : BXT, NXT, puis SXT (L sans étoiles).&#10;&#10;Double-clic sur le conteneur pour voir ou changer les réglages de chaque étape.</description>
+      <description>LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;CONTENEUR : BXT_L, NXT_L, SXT_L_lineaire.&#10;&#10;SUR : le master L, linéaire, gradient retiré : BXT, NXT, puis SXT (L sans étoiles ; L_stars gardée pour Etoiles_L en phase 7).&#10;&#10;Double-clic sur le conteneur pour voir ou changer les réglages de chaque étape.</description>
       <instance class="BlurXTerminator" version="256" enabled="true">
          <parameter id="ml_version" value="0"/>
          <parameter id="correct_only" value="false"/>
@@ -2250,7 +2250,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       </instance>
       <instance class="StarXTerminator" version="256" enabled="true">
          <parameter id="ml_version" value="0"/>
-         <parameter id="output_stars" value="false"/>
+         <parameter id="output_stars" value="true"/>
          <parameter id="unscreen" value="false"/>
          <parameter id="remove_stars" value="true"/>
          <parameter id="remove_spikes" value="true"/>
@@ -2361,10 +2361,10 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <parameter id="interaction" value="SeparateChannels"/>
    </instance>
    <instance class="NoOperation" version="256" id="P3_rapide_instance">
-      <description>MODE RAPIDE, phase 3 — Linéaire : R_Lineaire_rapide (double-clic puis Apply Global) à la place de C_RGB_lineaire et C_L_lineaire : lance C_RGB_lineaire sur RGB puis C_L_lineaire sur L ; les deux restent linéaires, avec leurs étoiles. Icône de repère, sans effet.</description>
+      <description>MODE RAPIDE, phase 3 — Linéaire : R_Lineaire_rapide (double-clic puis Apply Global) à la place de C_RGB_lineaire et C_L_lineaire : lance C_RGB_lineaire sur RGB puis C_L_lineaire sur L ; les deux restent linéaires ; RGB avec étoiles, L sans étoiles (L_stars gardée pour Etoiles_L). Icône de repère, sans effet.</description>
    </instance>
    <instance class="Script" version="256" id="R_Lineaire_rapide_instance">
-      <description>MODE RAPIDE, à la place de la phase 3 du chemin principal : double-clic puis Apply Global ; lance les icônes du chemin principal sur RGB et L (LRGB : C_RGB_lineaire et C_L_lineaire ; LHaRGB : C_RGB_couleur, BXT_L_H sur L et H, NXT_L) ; RGB et L restent linéaires, avec leurs étoiles.&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Lineaire_auto.js, etapes = C_RGB_lineaire&gt;RGB ; C_L_lineaire&gt;L : C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT 0,80) sur RGB, puis C_L_lineaire (BXT, NXT 0,60) sur L ; étoiles gardées, images linéaires.&#10;&#10;À RÉGLER : double-clic puis Apply Global, après R_Gradient_auto_rapide ; Conteneurs-LRGB chargé ; copie Lineaire_auto.js dans src/scripts/clodoweg ; ensuite GHS_1_premier, GHS_2_contraste et GHS_3_fond sur L, Statistical_Stretch et GHS_3_fond sur RGB.&#10;&#10;SI :&#10;- vue absente ou autre nom -&gt; change etapes dans l'icône&#10;- une étape échoue -&gt; la console dit laquelle ; reprends avec E08_C_RGB_lineaire ou E09_C_L_lineaire</description>
+      <description>MODE RAPIDE, à la place de la phase 3 du chemin principal : double-clic puis Apply Global ; lance les icônes du chemin principal sur RGB et L (LRGB : C_RGB_lineaire et C_L_lineaire ; LHaRGB : C_RGB_couleur, BXT_L_H sur L et H, NXT_L, SXT_L_lineaire) ; RGB linéaire avec étoiles, L linéaire sans étoiles, L_stars gardée pour Etoiles_L.&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Lineaire_auto.js, etapes = C_RGB_lineaire&gt;RGB ; C_L_lineaire&gt;L : C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT 0,80) sur RGB, puis C_L_lineaire (BXT, NXT 0,60, SXT) sur L ; RGB avec étoiles, L sans étoiles, L_stars gardée pour Etoiles_L ; images linéaires.&#10;&#10;À RÉGLER : double-clic puis Apply Global, après R_Gradient_auto_rapide ; Conteneurs-LRGB chargé ; copie Lineaire_auto.js dans src/scripts/clodoweg ; ensuite GHS_1_premier, GHS_2_contraste et GHS_3_fond sur L, Statistical_Stretch et GHS_3_fond sur RGB.&#10;&#10;SI :&#10;- vue absente ou autre nom -&gt; change etapes dans l'icône&#10;- une étape échoue -&gt; la console dit laquelle ; reprends avec E08_C_RGB_lineaire ou E09_C_L_lineaire</description>
       <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Lineaire_auto.js</parameter>
       <parameter id="md5sum"></parameter>
       <table id="parameters" rows="1">
@@ -2807,7 +2807,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <description>MODE TURBO, phase 4 — Étirement : une icône T_ enchaîne en un clic les étapes de plusieurs icônes rapides (R_) ; elle les contient, les icônes R_ ne sont pas nécessaires. Icône de repère, sans effet.</description>
    </instance>
    <instance class="ProcessContainer" id="T_Turbo_fin_instance">
-      <description>MODE TURBO, à la place de R_C_RGB_etire_rapide, R_C_LRGB_rapide, R_C_Fin_rapide et R_C_Etoiles_fond_rapide (phases 4 à 7) : GLISSE sur le RGB LINÉAIRE avec étoiles, après les GHS sur L (L sans étoiles étirée ouverte) ; image finie et exportée.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : MAS, SXT_RGB_etire (RGB_stars créée), SCNR vert sur RGB_stars, SCNR_RGB, GHS fond (= R_C_RGB_etire_rapide) ; LRGB_ajout_L (= R_C_LRGB_rapide) ; HDRMT 30 %, Courbes, LHE, LHE_fin sous masque_L, Sharp_MMT, NXT_final (= R_C_Fin_rapide) ; Fond_desature, Fond_auto, Etoiles_screen, Boost_final, NXT_dernier, Export_TIFF (= R_C_Etoiles_fond_rapide).&#10;&#10;À RÉGLER : glisse sur le RGB LINÉAIRE avec étoiles, après GHS_1, GHS_2 et GHS_3_fond sur L ; L sans étoiles étirée ouverte ; à la fin l'image est finie et exportée.&#10;&#10;SI :&#10;- une étape échoue -&gt; lance R_C_RGB_etire_rapide, R_C_LRGB_rapide, R_C_Fin_rapide et R_C_Etoiles_fond_rapide un par un pour voir laquelle&#10;- fond du RGB pas au même niveau que L -&gt; fais R_C_RGB_etire_rapide à part et règle GHS_3_fond à la main&#10;- couleurs délavées -&gt; étire L moins fort avant</description>
+      <description>MODE TURBO, à la place de R_C_RGB_etire_rapide, R_C_LRGB_rapide, R_C_Fin_rapide et R_C_Etoiles_fond_rapide (phases 4 à 7) : GLISSE sur le RGB LINÉAIRE avec étoiles, après les GHS sur L (L sans étoiles étirée ouverte) ; image finie et exportée.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : MAS, SXT_RGB_etire (RGB_stars créée), SCNR vert sur RGB_stars, SCNR_RGB, GHS fond (= R_C_RGB_etire_rapide) ; LRGB_ajout_L (= R_C_LRGB_rapide) ; HDRMT 30 %, Courbes, LHE, LHE_fin sous masque_L, Sharp_MMT, NXT_final (= R_C_Fin_rapide) ; Fond_desature, Fond_auto, Etoiles_L, Etoiles_screen, Boost_final, NXT_dernier, Export_TIFF (= R_C_Etoiles_fond_rapide).&#10;&#10;À RÉGLER : glisse sur le RGB LINÉAIRE avec étoiles, après GHS_1, GHS_2 et GHS_3_fond sur L ; L sans étoiles étirée ouverte, L_stars (linéaire) ouverte ; à la fin l'image est finie et exportée.&#10;&#10;SI :&#10;- une étape échoue -&gt; lance R_C_RGB_etire_rapide, R_C_LRGB_rapide, R_C_Fin_rapide et R_C_Etoiles_fond_rapide un par un pour voir laquelle&#10;- fond du RGB pas au même niveau que L -&gt; fais R_C_RGB_etire_rapide à part et règle GHS_3_fond à la main&#10;- couleurs délavées -&gt; étire L moins fort avant</description>
       <instance class="MultiscaleAdaptiveStretch" version="256" enabled="true">
          <parameter id="aggressiveness" value="0.70"/>
          <parameter id="targetBackground" value="0.150"/>
@@ -3420,6 +3420,45 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
             <tr>
                <td id="id">grille</td>
                <td id="value">8</td>
+            </tr>
+            <tr>
+               <td id="id">dialogue</td>
+               <td id="value">false</td>
+            </tr>
+         </table>
+         <parameter id="information"></parameter>
+      </instance>
+      <instance class="Script" version="256" enabled="true">
+         <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js</parameter>
+         <parameter id="md5sum"></parameter>
+         <table id="parameters" rows="8">
+            <tr>
+               <td id="id">etoilesL</td>
+               <td id="value">L_stars</td>
+            </tr>
+            <tr>
+               <td id="id">etoilesRGB</td>
+               <td id="value">RGB_stars</td>
+            </tr>
+            <tr>
+               <td id="id">auto</td>
+               <td id="value">true</td>
+            </tr>
+            <tr>
+               <td id="id">amount</td>
+               <td id="value">6</td>
+            </tr>
+            <tr>
+               <td id="id">partL</td>
+               <td id="value">0.5</td>
+            </tr>
+            <tr>
+               <td id="id">saturation</td>
+               <td id="value">0.5</td>
+            </tr>
+            <tr>
+               <td id="id">fermerL</td>
+               <td id="value">true</td>
             </tr>
             <tr>
                <td id="id">dialogue</td>
@@ -6584,8 +6623,44 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       </table>
       <parameter id="information"></parameter>
    </instance>
-   <instance class="PixelMath" version="256" id="E24_Etoiles_screen_instance">
-      <description>PRÉRÉGLÉ : ~((~$T) * (~RGB_stars)), sur l'image elle-même.&#10;&#10;À RÉGLER : glisse sur l'image sans étoiles finale : elle reçoit les étoiles ; étoiles étirées nommées RGB_stars (nom donné par SXT, s minuscule).&#10;&#10;SI :&#10;- autre nom d'étoiles -&gt; corrige-le dans la formule</description>
+   <instance class="Script" version="256" id="E24_Etoiles_L_instance">
+      <description>LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Etoiles_L : L_stars (étoiles de L, linéaires) étirée au niveau de RGB_stars (courbe de Star Stretch, force calculée sur la luminosité moyenne) ; luminance 0,5 × L_stars + 0,5 × luminance RGB appliquée à RGB_stars par LRGBCombination (saturation 0,5) ; couleur du RGB gardée ; L_stars fermée.&#10;&#10;À RÉGLER : juste avant Etoiles_screen, après Fond_auto ; glisse sur n'importe quelle image (elle modifie RGB_stars) ; L_stars et RGB_stars ouvertes ; Ctrl+Z sur RGB_stars pour revenir aux étoiles RGB seules ; copie Etoiles_L.js dans src/scripts/clodoweg.&#10;&#10;SI :&#10;- étoiles RGB seules voulues -&gt; saute cette étape (Fermer_tout ferme L_stars à la fin)&#10;- anneau blanc ou coloré autour des étoiles -&gt; Part de L 0,3&#10;- cœurs blanchis ou étoiles pâles -&gt; Part de L 0,3, ou Saturation 0,40&#10;- pas assez net -&gt; Part de L 0,7&#10;- L_stars absente -&gt; rien n'est fait : vérifie SXT_L_lineaire (phase 3)</description>
+      <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js</parameter>
+      <parameter id="md5sum"></parameter>
+      <table id="parameters" rows="7">
+         <tr>
+            <td id="id">etoilesL</td>
+            <td id="value">L_stars</td>
+         </tr>
+         <tr>
+            <td id="id">etoilesRGB</td>
+            <td id="value">RGB_stars</td>
+         </tr>
+         <tr>
+            <td id="id">auto</td>
+            <td id="value">true</td>
+         </tr>
+         <tr>
+            <td id="id">amount</td>
+            <td id="value">6</td>
+         </tr>
+         <tr>
+            <td id="id">partL</td>
+            <td id="value">0.5</td>
+         </tr>
+         <tr>
+            <td id="id">saturation</td>
+            <td id="value">0.5</td>
+         </tr>
+         <tr>
+            <td id="id">fermerL</td>
+            <td id="value">true</td>
+         </tr>
+      </table>
+      <parameter id="information"></parameter>
+   </instance>
+   <instance class="PixelMath" version="256" id="E25_Etoiles_screen_instance">
+      <description>PRÉRÉGLÉ : ~((~$T) * (~RGB_stars)), sur l'image elle-même.&#10;&#10;À RÉGLER : glisse sur l'image sans étoiles finale, juste après Etoiles_L : elle reçoit les étoiles ; étoiles étirées nommées RGB_stars (nom donné par SXT, s minuscule).&#10;&#10;SI :&#10;- autre nom d'étoiles -&gt; corrige-le dans la formule</description>
       <parameter id="expression">~((~$T) * (~RGB_stars))</parameter>
       <parameter id="expression1"></parameter>
       <parameter id="expression2"></parameter>
@@ -6614,7 +6689,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <parameter id="newImageSampleFormat" value="SameAsTarget"/>
       <table id="outputData" rows="0"/>
    </instance>
-   <instance class="ProcessContainer" id="E25_Boost_final_instance">
+   <instance class="ProcessContainer" id="E26_Boost_final_instance">
       <description>LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur : masque de luminance SIMPLE (script Masque_auto : luminance Y de l'image elle-même, sans seuil, sans gamma, sans flou) créé sans être attaché, copie, CurvesTransformation c 0,46094 -&gt; 0,53646 et S 0,46354 -&gt; 0,54167, mélange par masque_L, copie et masque fermés.&#10;&#10;À RÉGLER : glisse sur l'image finie avec étoiles ; L (sans étoiles, étirée) doit être ouverte.&#10;&#10;SI :&#10;- fond trop boosté -&gt; s 0,15 dans le masque du conteneur (double-clic sur le conteneur)&#10;- trop fort -&gt; rapproche les points de la diagonale&#10;- étoiles colorées trop saturées (le masque simple les prend) -&gt; Boost_final_doux</description>
       <instance class="Script" version="256" enabled="true">
          <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js</parameter>
@@ -6879,7 +6954,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
          <parameter id="information"></parameter>
       </instance>
    </instance>
-   <instance class="NoiseXTerminator" version="256" id="E26_NXT_dernier_instance">
+   <instance class="NoiseXTerminator" version="256" id="E27_NXT_dernier_instance">
       <description>PRÉRÉGLÉ : NoiseXTerminator Denoise 0,25, 1 itération.&#10;&#10;À RÉGLER : dernière étape avant Export_TIFF : glisse sur l'image finie AVEC ses étoiles, juste après Etoiles_screen.&#10;&#10;SI :&#10;- aspect plastique -&gt; Denoise 0,15&#10;- bruit encore visible -&gt; 0,35&#10;- étoiles adoucies -&gt; 0,15, ou saute cette étape</description>
       <parameter id="ml_version" value="0"/>
       <parameter id="denoise" value="0.25"/>
@@ -6898,7 +6973,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <parameter id="detail" value="0.15"/>
       <parameter id="overlap" value="0.20"/>
    </instance>
-   <instance class="GeneralizedHyperbolicStretch" version="256" id="E27_Contraste_GHS_instance">
+   <instance class="GeneralizedHyperbolicStretch" version="256" id="E28_Contraste_GHS_instance">
       <description>PRÉRÉGLÉ : GHS Generalised Hyperbolic, RGB, Stretch factor 0,32, b = 4, SP 0,35, LP 0, HP 0,9 (réglage de l'utilisateur).&#10;&#10;À RÉGLER : glisse sur l'image finie avec étoiles, après NXT_dernier et avant Export_TIFF ; SP = valeur de ta zone plate, au-dessus du fond.&#10;&#10;SI :&#10;- fond qui monte -&gt; monte SP ou baisse le Stretch factor&#10;- cœur brillant qui sature -&gt; baisse HP&#10;- trop fort -&gt; Stretch factor 0,15–0,20</description>
       <parameter id="stretchType" value="ST_GeneralisedHyperbolic"/>
       <parameter id="stretchChannel" value="SC_RGB"/>
@@ -6914,7 +6989,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <parameter id="clipType" value="CT_RGBBlend"/>
       <parameter id="useRGBWorkingSpace" value="false"/>
    </instance>
-   <instance class="Script" version="256" id="E28_Export_TIFF_instance">
+   <instance class="Script" version="256" id="E29_Export_TIFF_instance">
       <description>LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Export_TIFF : copie de l'image en entiers 16 bits, convertie en sRGB IEC61966-2.1 (icc = true), enregistrée en TIFF (.tif) sous le NOM DE L'OBJET, sans espace (NGC 1532 -&gt; NGC1532), = nom du dossier des masters ouverts (L, R, G, B, H…), dossiers génériques (master, lights, output, WBPP…) sautés ; masters fermés (narrowband) : dossier retenu par Renommer_auto ; enregistrée dans ce dossier ; l'image ouverte ne change pas.&#10;&#10;À RÉGLER : DERNIÈRE étape du chemin principal : glisse sur l'image finie, juste après NXT_dernier ; aucune vue n'est fermée ; copie Export_TIFF.js et clodoweg_objet.jsh dans src/scripts/clodoweg.&#10;&#10;SI :&#10;- aucun master ouvert -&gt; mot-clé OBJECT, sinon nom de la vue, dans ton dossier personnel&#10;- autre nom -&gt; remplis nom&#10;- autre dossier -&gt; remplis dossier&#10;- garder plusieurs versions -&gt; suffixe (ex. _v2)&#10;- garder le profil actuel -&gt; icc false</description>
       <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js</parameter>
       <parameter id="md5sum"></parameter>
@@ -7376,10 +7451,10 @@ max($T,f1)</parameter>
       <parameter id="information"></parameter>
    </instance>
    <instance class="NoOperation" version="256" id="P7_rapide_instance">
-      <description>MODE RAPIDE, phase 7 — Étoiles : R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur. Icône de repère, sans effet.</description>
+      <description>MODE RAPIDE, phase 7 — Étoiles : R_C_Etoiles_fond_rapide sur l'image sans étoiles finie : Fond_desature, Fond_auto (0,12) sur l'image sans étoiles, netteté de L donnée aux étoiles RGB (Etoiles_L), étoiles remises (Etoiles_screen), NXT_dernier (0,25), puis Export_TIFF en un seul conteneur. Icône de repère, sans effet.</description>
    </instance>
    <instance class="ProcessContainer" id="R_C_Etoiles_fond_rapide_instance">
-      <description>MODE RAPIDE, à la place de Fond_desature, Fond_auto, Etoiles_screen, Boost_final, NXT_dernier et Export_TIFF : sur l'image sans étoiles finie, RGB_stars et L ouvertes.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur : Fond_desature (teinte et violet du fond retirés), Fond_auto (fond amené à 0,12, neutre), Etoiles_screen (~((~$T) * (~RGB_stars))), Boost_final (masque de luminance simple de l'image, courbes c et S), NXT_dernier (Denoise 0,25, image avec étoiles), Export_TIFF (copie TIFF 16 bits sRGB nommée d'après le dossier des masters).&#10;&#10;À RÉGLER : glisse sur l'image sans étoiles finie ; RGB_stars et L ouvertes ; l'image est finie et exportée.&#10;&#10;SI :&#10;- étoiles trop présentes -&gt; Etoiles_reduites (à la place d'Etoiles_screen)&#10;- grosses étoiles presque blanches -&gt; Saturation_grosses (option P4, sur RGB_stars, avant ce conteneur)&#10;- image trop sombre -&gt; Fond_auto du chemin principal, double-clic, cible 0,14</description>
+      <description>MODE RAPIDE, à la place de Fond_desature, Fond_auto, Etoiles_L, Etoiles_screen, Boost_final, NXT_dernier et Export_TIFF : sur l'image sans étoiles finie, RGB_stars, L_stars et L ouvertes.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur : Fond_desature (teinte et violet du fond retirés), Fond_auto (fond amené à 0,12, neutre), Etoiles_L (netteté de L_stars donnée à RGB_stars, L_stars fermée), Etoiles_screen (~((~$T) * (~RGB_stars))), Boost_final (masque de luminance simple de l'image, courbes c et S), NXT_dernier (Denoise 0,25, image avec étoiles), Export_TIFF (copie TIFF 16 bits sRGB nommée d'après le dossier des masters).&#10;&#10;À RÉGLER : glisse sur l'image sans étoiles finie ; RGB_stars, L_stars et L ouvertes ; l'image est finie et exportée.&#10;&#10;SI :&#10;- étoiles RGB seules voulues -&gt; ferme L_stars avant (Etoiles_L ne fait alors rien)&#10;- anneaux ou cœurs blanchis autour des étoiles -&gt; double-clic sur E##_Etoiles_L : Part de L 0,3, puis étapes à la main&#10;- étoiles trop présentes -&gt; Etoiles_reduites (à la place d'Etoiles_screen)&#10;- grosses étoiles presque blanches -&gt; Saturation_grosses (option P4, sur RGB_stars, avant ce conteneur)&#10;- image trop sombre -&gt; Fond_auto du chemin principal, double-clic, cible 0,14</description>
       <instance class="Script" version="256" enabled="true">
          <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Fond_desature.js</parameter>
          <parameter id="md5sum"></parameter>
@@ -7422,6 +7497,45 @@ max($T,f1)</parameter>
             <tr>
                <td id="id">grille</td>
                <td id="value">8</td>
+            </tr>
+            <tr>
+               <td id="id">dialogue</td>
+               <td id="value">false</td>
+            </tr>
+         </table>
+         <parameter id="information"></parameter>
+      </instance>
+      <instance class="Script" version="256" enabled="true">
+         <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js</parameter>
+         <parameter id="md5sum"></parameter>
+         <table id="parameters" rows="8">
+            <tr>
+               <td id="id">etoilesL</td>
+               <td id="value">L_stars</td>
+            </tr>
+            <tr>
+               <td id="id">etoilesRGB</td>
+               <td id="value">RGB_stars</td>
+            </tr>
+            <tr>
+               <td id="id">auto</td>
+               <td id="value">true</td>
+            </tr>
+            <tr>
+               <td id="id">amount</td>
+               <td id="value">6</td>
+            </tr>
+            <tr>
+               <td id="id">partL</td>
+               <td id="value">0.5</td>
+            </tr>
+            <tr>
+               <td id="id">saturation</td>
+               <td id="value">0.5</td>
+            </tr>
+            <tr>
+               <td id="id">fermerL</td>
+               <td id="value">true</td>
             </tr>
             <tr>
                <td id="id">dialogue</td>
@@ -7850,21 +7964,22 @@ max($T,f1)</parameter>
    <icon id="P7_Etoiles" instance="P7_Etoiles_instance" xpos="1198" ypos="20" workspace="Workspace01"/>
    <icon id="E22_Fond_desature" instance="E22_Fond_desature_instance" xpos="1198" ypos="64" workspace="Workspace01"/>
    <icon id="E23_Fond_auto" instance="E23_Fond_auto_instance" xpos="1198" ypos="94" workspace="Workspace01"/>
-   <icon id="E24_Etoiles_screen" instance="E24_Etoiles_screen_instance" xpos="1198" ypos="124" workspace="Workspace01"/>
-   <icon id="E25_Boost_final" instance="E25_Boost_final_instance" xpos="1198" ypos="154" workspace="Workspace01"/>
-   <icon id="E26_NXT_dernier" instance="E26_NXT_dernier_instance" xpos="1198" ypos="184" workspace="Workspace01"/>
-   <icon id="E27_Contraste_GHS" instance="E27_Contraste_GHS_instance" xpos="1198" ypos="214" workspace="Workspace01"/>
-   <icon id="E28_Export_TIFF" instance="E28_Export_TIFF_instance" xpos="1198" ypos="244" workspace="Workspace01"/>
-   <icon id="P7_options" instance="P7_options_instance" xpos="1198" ypos="290" workspace="Workspace01"/>
-   <icon id="Opt_Boost_final_doux" instance="Opt_Boost_final_doux_instance" xpos="1198" ypos="324" workspace="Workspace01"/>
-   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1198" ypos="354" workspace="Workspace01"/>
-   <icon id="Opt_Voile_PS" instance="Opt_Voile_PS_instance" xpos="1198" ypos="384" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1198" ypos="414" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1198" ypos="444" workspace="Workspace01"/>
-   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1198" ypos="474" workspace="Workspace01"/>
-   <icon id="Opt_Export_Photoshop" instance="Opt_Export_Photoshop_instance" xpos="1198" ypos="504" workspace="Workspace01"/>
-   <icon id="Opt_Lecture_Photoshop" instance="Opt_Lecture_Photoshop_instance" xpos="1198" ypos="534" workspace="Workspace01"/>
-   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1198" ypos="564" workspace="Workspace01"/>
-   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1198" ypos="610" workspace="Workspace01"/>
-   <icon id="R_C_Etoiles_fond_rapide" instance="R_C_Etoiles_fond_rapide_instance" xpos="1198" ypos="644" workspace="Workspace01"/>
+   <icon id="E24_Etoiles_L" instance="E24_Etoiles_L_instance" xpos="1198" ypos="124" workspace="Workspace01"/>
+   <icon id="E25_Etoiles_screen" instance="E25_Etoiles_screen_instance" xpos="1198" ypos="154" workspace="Workspace01"/>
+   <icon id="E26_Boost_final" instance="E26_Boost_final_instance" xpos="1198" ypos="184" workspace="Workspace01"/>
+   <icon id="E27_NXT_dernier" instance="E27_NXT_dernier_instance" xpos="1198" ypos="214" workspace="Workspace01"/>
+   <icon id="E28_Contraste_GHS" instance="E28_Contraste_GHS_instance" xpos="1198" ypos="244" workspace="Workspace01"/>
+   <icon id="E29_Export_TIFF" instance="E29_Export_TIFF_instance" xpos="1198" ypos="274" workspace="Workspace01"/>
+   <icon id="P7_options" instance="P7_options_instance" xpos="1198" ypos="320" workspace="Workspace01"/>
+   <icon id="Opt_Boost_final_doux" instance="Opt_Boost_final_doux_instance" xpos="1198" ypos="354" workspace="Workspace01"/>
+   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1198" ypos="384" workspace="Workspace01"/>
+   <icon id="Opt_Voile_PS" instance="Opt_Voile_PS_instance" xpos="1198" ypos="414" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1198" ypos="444" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1198" ypos="474" workspace="Workspace01"/>
+   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1198" ypos="504" workspace="Workspace01"/>
+   <icon id="Opt_Export_Photoshop" instance="Opt_Export_Photoshop_instance" xpos="1198" ypos="534" workspace="Workspace01"/>
+   <icon id="Opt_Lecture_Photoshop" instance="Opt_Lecture_Photoshop_instance" xpos="1198" ypos="564" workspace="Workspace01"/>
+   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1198" ypos="594" workspace="Workspace01"/>
+   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1198" ypos="640" workspace="Workspace01"/>
+   <icon id="R_C_Etoiles_fond_rapide" instance="R_C_Etoiles_fond_rapide_instance" xpos="1198" ypos="674" workspace="Workspace01"/>
 </xpsm>

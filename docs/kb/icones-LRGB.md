@@ -394,13 +394,13 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
    2. NoiseXTerminator
       ml_version=0 ; denoise=0.60 ; enable_color_separation=false ; enable_frequency_separation=false ; denoise_intensity=0.90 ; denoise_color=0.90 ; denoise_high_freq=0.90 ; denoise_low_freq=0.90 ; denoise_intensity_high_freq=0.90 ; denoise_intensity_low_freq=0.90 ; denoise_color_high_freq=0.90 ; denoise_color_low_freq=0.90 ; frequency_scale=5.0 ; iterations=1 ; detail=0.15 ; overlap=0.20
    3. StarXTerminator
-      ml_version=0 ; output_stars=false ; unscreen=false ; remove_stars=true ; remove_spikes=true ; remove_aureoles=true ; remove_reflections=true ; overlap=0.20
+      ml_version=0 ; output_stars=true ; unscreen=false ; remove_stars=true ; remove_spikes=true ; remove_aureoles=true ; remove_reflections=true ; overlap=0.20
 
 > LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).
 > 
 > CONTENEUR : BXT_L, NXT_L, SXT_L_lineaire.
 > 
-> SUR : le master L, linéaire, gradient retiré : BXT, NXT, puis SXT (L sans étoiles).
+> SUR : le master L, linéaire, gradient retiré : BXT, NXT, puis SXT (L sans étoiles ; L_stars gardée pour Etoiles_L en phase 7).
 > 
 > Double-clic sur le conteneur pour voir ou changer les réglages de chaque étape.
 
@@ -437,11 +437,11 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
    script `$PXI_SRCDIR/scripts/clodoweg/Lineaire_auto.js`
    paramètres : `etapes=C_RGB_lineaire>RGB ; C_L_lineaire>L`
 
-> MODE RAPIDE, à la place de la phase 3 du chemin principal : double-clic puis Apply Global ; lance les icônes du chemin principal sur RGB et L (LRGB : C_RGB_lineaire et C_L_lineaire ; LHaRGB : C_RGB_couleur, BXT_L_H sur L et H, NXT_L) ; RGB et L restent linéaires, avec leurs étoiles.
+> MODE RAPIDE, à la place de la phase 3 du chemin principal : double-clic puis Apply Global ; lance les icônes du chemin principal sur RGB et L (LRGB : C_RGB_lineaire et C_L_lineaire ; LHaRGB : C_RGB_couleur, BXT_L_H sur L et H, NXT_L, SXT_L_lineaire) ; RGB linéaire avec étoiles, L linéaire sans étoiles, L_stars gardée pour Etoiles_L.
 > 
 > LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).
 > 
-> PRÉRÉGLÉ : script Lineaire_auto.js, etapes = C_RGB_lineaire>RGB ; C_L_lineaire>L : C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT 0,80) sur RGB, puis C_L_lineaire (BXT, NXT 0,60) sur L ; étoiles gardées, images linéaires.
+> PRÉRÉGLÉ : script Lineaire_auto.js, etapes = C_RGB_lineaire>RGB ; C_L_lineaire>L : C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT 0,80) sur RGB, puis C_L_lineaire (BXT, NXT 0,60, SXT) sur L ; RGB avec étoiles, L sans étoiles, L_stars gardée pour Etoiles_L ; images linéaires.
 > 
 > À RÉGLER : double-clic puis Apply Global, après R_Gradient_auto_rapide ; Conteneurs-LRGB chargé ; copie Lineaire_auto.js dans src/scripts/clodoweg ; ensuite GHS_1_premier, GHS_2_contraste et GHS_3_fond sur L, Statistical_Stretch et GHS_3_fond sur RGB.
 > 
@@ -758,26 +758,29 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
    24. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Fond_auto.js`
       paramètres : `cible=0.12`, `tolerance=0.005`, `grille=8`, `dialogue=false`
-   25. PixelMath
+   25. Script
+      script `$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js`
+      paramètres : `etoilesL=L_stars`, `etoilesRGB=RGB_stars`, `auto=true`, `amount=6`, `partL=0.5`, `saturation=0.5`, `fermerL=true`, `dialogue=false`
+   26. PixelMath
       expression = `~((~$T) * (~RGB_stars))` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   26. Script
+   27. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js`
       paramètres : `mode=creer`, `s=0.00`, `gamma=1`, `flou=0`, `nom=masque_L`, `luminosite=y`, `couleur=true`, `dialogue=false`
-   27. PixelMath
+   28. PixelMath
       expression = `$T` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=true ; showNewImage=true ; newImageId=Masque_avant ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   28. CurvesTransformation
+   29. CurvesTransformation
       Rt=AkimaSubsplines ; Gt=AkimaSubsplines ; Bt=AkimaSubsplines ; Kt=AkimaSubsplines ; At=AkimaSubsplines ; Lt=AkimaSubsplines ; at=AkimaSubsplines ; bt=AkimaSubsplines ; ct=AkimaSubsplines ; Ht=AkimaSubsplines ; St=AkimaSubsplines ; table R (2 lignes) ; table G (2 lignes) ; table B (2 lignes) ; table K (2 lignes) ; table A (2 lignes) ; table L (2 lignes) ; table a (2 lignes) ; table b (2 lignes) ; table c (3 lignes) ; table H (2 lignes) ; table S (3 lignes)
-   29. PixelMath
+   30. PixelMath
       expression = `masque_L*$T + (1 - masque_L)*Masque_avant` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   30. Script
+   31. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Fermer_vues.js`
       paramètres : `views=Masque_avant`, `dialogue=false`
-   31. Script
+   32. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js`
       paramètres : `mode=retirer`, `nom=masque_L`, `dialogue=false`
-   32. NoiseXTerminator
+   33. NoiseXTerminator
       ml_version=0 ; denoise=0.25 ; enable_color_separation=false ; enable_frequency_separation=false ; denoise_intensity=0.90 ; denoise_color=0.90 ; denoise_high_freq=0.90 ; denoise_low_freq=0.90 ; denoise_intensity_high_freq=0.90 ; denoise_intensity_low_freq=0.90 ; denoise_color_high_freq=0.90 ; denoise_color_low_freq=0.90 ; frequency_scale=5.0 ; iterations=1 ; detail=0.15 ; overlap=0.20
-   33. Script
+   34. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js`
       paramètres : `nom=`, `suffixe=`, `dossier=`, `icc=true`, `dialogue=false`
 
@@ -785,9 +788,9 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > 
 > LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).
 > 
-> PRÉRÉGLÉ : conteneur, en une fois : MAS, SXT_RGB_etire (RGB_stars créée), SCNR vert sur RGB_stars, SCNR_RGB, GHS fond (= R_C_RGB_etire_rapide) ; LRGB_ajout_L (= R_C_LRGB_rapide) ; HDRMT 30 %, Courbes, LHE, LHE_fin sous masque_L, Sharp_MMT, NXT_final (= R_C_Fin_rapide) ; Fond_desature, Fond_auto, Etoiles_screen, Boost_final, NXT_dernier, Export_TIFF (= R_C_Etoiles_fond_rapide).
+> PRÉRÉGLÉ : conteneur, en une fois : MAS, SXT_RGB_etire (RGB_stars créée), SCNR vert sur RGB_stars, SCNR_RGB, GHS fond (= R_C_RGB_etire_rapide) ; LRGB_ajout_L (= R_C_LRGB_rapide) ; HDRMT 30 %, Courbes, LHE, LHE_fin sous masque_L, Sharp_MMT, NXT_final (= R_C_Fin_rapide) ; Fond_desature, Fond_auto, Etoiles_L, Etoiles_screen, Boost_final, NXT_dernier, Export_TIFF (= R_C_Etoiles_fond_rapide).
 > 
-> À RÉGLER : glisse sur le RGB LINÉAIRE avec étoiles, après GHS_1, GHS_2 et GHS_3_fond sur L ; L sans étoiles étirée ouverte ; à la fin l'image est finie et exportée.
+> À RÉGLER : glisse sur le RGB LINÉAIRE avec étoiles, après GHS_1, GHS_2 et GHS_3_fond sur L ; L sans étoiles étirée ouverte, L_stars (linéaire) ouverte ; à la fin l'image est finie et exportée.
 > 
 > SI :
 > - une étape échoue -> lance R_C_RGB_etire_rapide, R_C_LRGB_rapide, R_C_Fin_rapide et R_C_Etoiles_fond_rapide un par un pour voir laquelle
@@ -1275,17 +1278,34 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - image trop sombre -> cible 0,13 ou 0,14
 > - données très propres -> 0,10 à 0,11
 
-#### E24_Etoiles_screen — PixelMath
+#### E24_Etoiles_L — Script
+   script `$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js`
+   paramètres : `etoilesL=L_stars`, `etoilesRGB=RGB_stars`, `auto=true`, `amount=6`, `partL=0.5`, `saturation=0.5`, `fermerL=true`
+
+> LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).
+> 
+> PRÉRÉGLÉ : script Etoiles_L : L_stars (étoiles de L, linéaires) étirée au niveau de RGB_stars (courbe de Star Stretch, force calculée sur la luminosité moyenne) ; luminance 0,5 × L_stars + 0,5 × luminance RGB appliquée à RGB_stars par LRGBCombination (saturation 0,5) ; couleur du RGB gardée ; L_stars fermée.
+> 
+> À RÉGLER : juste avant Etoiles_screen, après Fond_auto ; glisse sur n'importe quelle image (elle modifie RGB_stars) ; L_stars et RGB_stars ouvertes ; Ctrl+Z sur RGB_stars pour revenir aux étoiles RGB seules ; copie Etoiles_L.js dans src/scripts/clodoweg.
+> 
+> SI :
+> - étoiles RGB seules voulues -> saute cette étape (Fermer_tout ferme L_stars à la fin)
+> - anneau blanc ou coloré autour des étoiles -> Part de L 0,3
+> - cœurs blanchis ou étoiles pâles -> Part de L 0,3, ou Saturation 0,40
+> - pas assez net -> Part de L 0,7
+> - L_stars absente -> rien n'est fait : vérifie SXT_L_lineaire (phase 3)
+
+#### E25_Etoiles_screen — PixelMath
    expression = `~((~$T) * (~RGB_stars))` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
 
 > PRÉRÉGLÉ : ~((~$T) * (~RGB_stars)), sur l'image elle-même.
 > 
-> À RÉGLER : glisse sur l'image sans étoiles finale : elle reçoit les étoiles ; étoiles étirées nommées RGB_stars (nom donné par SXT, s minuscule).
+> À RÉGLER : glisse sur l'image sans étoiles finale, juste après Etoiles_L : elle reçoit les étoiles ; étoiles étirées nommées RGB_stars (nom donné par SXT, s minuscule).
 > 
 > SI :
 > - autre nom d'étoiles -> corrige-le dans la formule
 
-#### E25_Boost_final — ProcessContainer
+#### E26_Boost_final — ProcessContainer
    1. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js`
       paramètres : `mode=creer`, `s=0.00`, `gamma=1`, `flou=0`, `nom=masque_L`, `luminosite=y`, `couleur=true`, `dialogue=false`
@@ -1313,7 +1333,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - trop fort -> rapproche les points de la diagonale
 > - étoiles colorées trop saturées (le masque simple les prend) -> Boost_final_doux
 
-#### E26_NXT_dernier — NoiseXTerminator
+#### E27_NXT_dernier — NoiseXTerminator
    ml_version=0 ; denoise=0.25 ; enable_color_separation=false ; enable_frequency_separation=false ; denoise_intensity=0.90 ; denoise_color=0.90 ; denoise_high_freq=0.90 ; denoise_low_freq=0.90 ; denoise_intensity_high_freq=0.90 ; denoise_intensity_low_freq=0.90 ; denoise_color_high_freq=0.90 ; denoise_color_low_freq=0.90 ; frequency_scale=5.0 ; iterations=1 ; detail=0.15 ; overlap=0.20
 
 > PRÉRÉGLÉ : NoiseXTerminator Denoise 0,25, 1 itération.
@@ -1325,7 +1345,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - bruit encore visible -> 0,35
 > - étoiles adoucies -> 0,15, ou saute cette étape
 
-#### E27_Contraste_GHS — GeneralizedHyperbolicStretch
+#### E28_Contraste_GHS — GeneralizedHyperbolicStretch
    stretchType=ST_GeneralisedHyperbolic ; stretchChannel=SC_RGB ; inverse=false ; stretchFactor=0.320 ; localIntensity=4.000 ; symmetryPoint=0.350000 ; highlightProtection=0.900000 ; shadowProtection=0.000000 ; blackPoint=0.000000 ; whitePoint=1.000000 ; colourBlend=1.000 ; clipType=CT_RGBBlend ; useRGBWorkingSpace=false
 
 > PRÉRÉGLÉ : GHS Generalised Hyperbolic, RGB, Stretch factor 0,32, b = 4, SP 0,35, LP 0, HP 0,9 (réglage de l'utilisateur).
@@ -1337,7 +1357,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - cœur brillant qui sature -> baisse HP
 > - trop fort -> Stretch factor 0,15–0,20
 
-#### E28_Export_TIFF — Script
+#### E29_Export_TIFF — Script
    script `$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js`
    paramètres : `nom=`, `suffixe=`, `dossier=`, `icc=true`, `dialogue=false`
 
@@ -1518,38 +1538,43 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
    2. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Fond_auto.js`
       paramètres : `cible=0.12`, `tolerance=0.005`, `grille=8`, `dialogue=false`
-   3. PixelMath
+   3. Script
+      script `$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js`
+      paramètres : `etoilesL=L_stars`, `etoilesRGB=RGB_stars`, `auto=true`, `amount=6`, `partL=0.5`, `saturation=0.5`, `fermerL=true`, `dialogue=false`
+   4. PixelMath
       expression = `~((~$T) * (~RGB_stars))` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   4. Script
+   5. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js`
       paramètres : `mode=creer`, `s=0.00`, `gamma=1`, `flou=0`, `nom=masque_L`, `luminosite=y`, `couleur=true`, `dialogue=false`
-   5. PixelMath
+   6. PixelMath
       expression = `$T` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=true ; showNewImage=true ; newImageId=Masque_avant ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   6. CurvesTransformation
+   7. CurvesTransformation
       Rt=AkimaSubsplines ; Gt=AkimaSubsplines ; Bt=AkimaSubsplines ; Kt=AkimaSubsplines ; At=AkimaSubsplines ; Lt=AkimaSubsplines ; at=AkimaSubsplines ; bt=AkimaSubsplines ; ct=AkimaSubsplines ; Ht=AkimaSubsplines ; St=AkimaSubsplines ; table R (2 lignes) ; table G (2 lignes) ; table B (2 lignes) ; table K (2 lignes) ; table A (2 lignes) ; table L (2 lignes) ; table a (2 lignes) ; table b (2 lignes) ; table c (3 lignes) ; table H (2 lignes) ; table S (3 lignes)
-   7. PixelMath
+   8. PixelMath
       expression = `masque_L*$T + (1 - masque_L)*Masque_avant` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
-   8. Script
+   9. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Fermer_vues.js`
       paramètres : `views=Masque_avant`, `dialogue=false`
-   9. Script
+   10. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Masque_auto.js`
       paramètres : `mode=retirer`, `nom=masque_L`, `dialogue=false`
-   10. NoiseXTerminator
+   11. NoiseXTerminator
       ml_version=0 ; denoise=0.25 ; enable_color_separation=false ; enable_frequency_separation=false ; denoise_intensity=0.90 ; denoise_color=0.90 ; denoise_high_freq=0.90 ; denoise_low_freq=0.90 ; denoise_intensity_high_freq=0.90 ; denoise_intensity_low_freq=0.90 ; denoise_color_high_freq=0.90 ; denoise_color_low_freq=0.90 ; frequency_scale=5.0 ; iterations=1 ; detail=0.15 ; overlap=0.20
-   11. Script
+   12. Script
       script `$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js`
       paramètres : `nom=`, `suffixe=`, `dossier=`, `icc=true`, `dialogue=false`
 
-> MODE RAPIDE, à la place de Fond_desature, Fond_auto, Etoiles_screen, Boost_final, NXT_dernier et Export_TIFF : sur l'image sans étoiles finie, RGB_stars et L ouvertes.
+> MODE RAPIDE, à la place de Fond_desature, Fond_auto, Etoiles_L, Etoiles_screen, Boost_final, NXT_dernier et Export_TIFF : sur l'image sans étoiles finie, RGB_stars, L_stars et L ouvertes.
 > 
 > LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).
 > 
-> PRÉRÉGLÉ : conteneur : Fond_desature (teinte et violet du fond retirés), Fond_auto (fond amené à 0,12, neutre), Etoiles_screen (~((~$T) * (~RGB_stars))), Boost_final (masque de luminance simple de l'image, courbes c et S), NXT_dernier (Denoise 0,25, image avec étoiles), Export_TIFF (copie TIFF 16 bits sRGB nommée d'après le dossier des masters).
+> PRÉRÉGLÉ : conteneur : Fond_desature (teinte et violet du fond retirés), Fond_auto (fond amené à 0,12, neutre), Etoiles_L (netteté de L_stars donnée à RGB_stars, L_stars fermée), Etoiles_screen (~((~$T) * (~RGB_stars))), Boost_final (masque de luminance simple de l'image, courbes c et S), NXT_dernier (Denoise 0,25, image avec étoiles), Export_TIFF (copie TIFF 16 bits sRGB nommée d'après le dossier des masters).
 > 
-> À RÉGLER : glisse sur l'image sans étoiles finie ; RGB_stars et L ouvertes ; l'image est finie et exportée.
+> À RÉGLER : glisse sur l'image sans étoiles finie ; RGB_stars, L_stars et L ouvertes ; l'image est finie et exportée.
 > 
 > SI :
+> - étoiles RGB seules voulues -> ferme L_stars avant (Etoiles_L ne fait alors rien)
+> - anneaux ou cœurs blanchis autour des étoiles -> double-clic sur E##_Etoiles_L : Part de L 0,3, puis étapes à la main
 > - étoiles trop présentes -> Etoiles_reduites (à la place d'Etoiles_screen)
 > - grosses étoiles presque blanches -> Saturation_grosses (option P4, sur RGB_stars, avant ce conteneur)
 > - image trop sombre -> Fond_auto du chemin principal, double-clic, cible 0,14
