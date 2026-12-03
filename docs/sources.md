@@ -496,6 +496,8 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- WBPP, NGC 1365 (3 décembre 2026, journal de l'utilisateur ; question « dans WBPP, je dois tout le temps mettre normal normalization ? ») : cause de l'échec de registration (image de référence aberrante, poids relatifs) : déduction de la fiche d'après le journal, à confirmer en ouvrant l'image de référence ; association des darks par durée et non par gain : constatée dans le journal, règle de WBPP non relue.
+
 - Etoiles_L (3 décembre 2026) : part de L 0,5, saturation 0,5, étirement automatique de L_stars par la moyenne, syntaxe `RGB_stars[0]` dans PixelMath ; pas encore testé dans PixInsight (voir « Standard des étoiles LRGB »).
 
 - Veille du 21 novembre 2026 : date exacte du retrait GraXpert et retrait éventuel des scripts GraXpert de la Toolbox ; bugs 1.9.6 signalés (MLDenoise build 1719 sous Windows, StarDetector selon le nombre de threads, modules perdus après mise à jour, scripts SetiAstro en 1.9.6) ; effet réel du correctif LHE ; détail de SRGC (SASpro 1.24.0) ; Camera Raw 19 / Photoshop 28 (presse) ; formules de Wainwright (une source) ; BXT en accentuation non linéaire (Brecher, contraire à l'usage RC Astro) ; index Gaia DR4 pour PixInsight.

@@ -95,6 +95,8 @@ Rejection
      * _Run_ ; en cas d'erreur, lis le dossier _logs_.
      * Aucun master au fond collé à zéro ; cartes _rejection_high_ avec seulement satellites, avions et rayons cosmiques.
      * Résultat : un master par filtre, alignés, prêts pour la phase linéaire.
+     * **Dépannage (journal de l'utilisateur, NGC 1365, 3 décembre 2026)** : registration presque toute en échec (« 0 star pair matches found », L : 1 image alignée sur 336 ; B, R, V, L 30 s : groupe sauté). Même les images de la nuit de la référence échouent : c'est l'image de référence (choisie en Auto) qui est en cause, pas les autres. Indice : 144 images rejetées avec un poids de 0,000, sur toutes les nuits : les poids sont relatifs, une image aberrante au poids énorme écrase les autres, et c'est elle que WBPP prend comme référence. À faire : ouvrir l'image de référence citée dans le journal, la retirer si elle est anormale, choisir à la main une bonne L de 180 s comme référence, relancer. La normalisation (locale ou non) passe après l'alignement : elle n'y est pour rien. Hypothèse de la fiche, non vérifiée.
+     * Même journal : le groupe L 30 s (gain 56) a été calibré avec Master_Dark_Gain0_60s (autre gain, autre durée, sans bias) : WBPP associe les darks par durée la plus proche, pas par gain. Il faut un dark gain 56 de 30 s (ou ajouter le gain comme mot-clé de groupement).
 
 ## Phase linéaire commune
 Pour chaque master, avant toute combinaison et avant BXT.
