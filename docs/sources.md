@@ -518,6 +518,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- WBPP NGC 1365, second journal (4 décembre 2026) : cause de l'échec de registration inconnue ; pistes (Detection scales, Noise reduction, cache) non vérifiées.
 - RGB + HOO (4 décembre 2026) : workflow généré par combinaison du HOO et de la chaîne d'étoiles du RGB + SHO, non testé dans PixInsight.
 - Fast Integration (4 décembre 2026) : la pondération par la qualité a peut-être été ajoutée depuis 1.8.9-2 (annoncée « future version ») ; seuil d'activation automatique (150 poses) non relu dans WBPP 1.9.6.
 - Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; effet exact du critère Eccentricity de WBPP quand la valeur reste à 0 (rejet de tout supposé) et emplacement de SubframeSelector dans 1.9.6 non relus.
