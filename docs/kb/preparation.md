@@ -90,6 +90,8 @@ Rejection
 
 - **Fast Integration (question de l'utilisateur, 4 décembre 2026)** : perd en qualité. Équipe PixInsight (annonce 1.8.9-2) : pas de pondération par la qualité, réjection sur des sous-groupes seulement ; pour de très grands lots. Forums : normalisation globale (pas de normalisation locale). À désactiver pour les images finales (L de NGC 1365 : 336 poses ; WBPP l'active tout seul au-delà de 150 poses par groupe d'après psf-guard : vérifier le seuil). Pour aller plus vite : couper la normalisation locale plutôt. Drop shrink à scale 1 : 1,0 conseillé (pleine couverture, pas de gain de résolution à attendre de 0,95).
 
+- **Normalisation locale et gradient (question de l'utilisateur, 4 décembre 2026)** : chaque pose est ramenée au fond de la pose de référence de la normalisation : le gradient de cette pose se retrouve dans le master (déduction, non vérifiée), un seul gradient lisse, retiré ensuite par MGC / GradientCorrection. Gain : poses de nuits, lune et hauteurs différentes rendues cohérentes, meilleure réjection. Risques : référence voilée ou avec un reflet (choisir une pose propre, exemple NEOWISE de PixInsight) ; échelle trop petite sur une grande nébuleuse (garder 1024 ou plus, non vérifié). Galaxies : garder la normalisation locale.
+
 - **Autocrop** : Activé.
 
 - **Astrometric solution** : Activée (nécessaire à SPCC, SPFC et MGC).

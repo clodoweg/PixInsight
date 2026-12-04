@@ -47,6 +47,9 @@ Légende :
 - Demande de l'utilisateur (4 décembre 2026) : « vérifie pour le drizzle ».
 - Officiel — [PixInsight 1.8.9-2 Released](https://pixinsight.com/forum/index.php?threads/pixinsight-1-8-9-2-released.21228/) *(résumé)* : FastIntegration sans pondération par la qualité, réjection sur des sous-groupes ; pour de très grands lots.
 - Forum — [Cloudy Nights, Fast Integration (perhaps a caution)](https://www.cloudynights.com/forums/topic/987211-pixinsight-fast-integration-perhaps-a-caution/) *(résumé)* et [Astrotreff, WBPP mit und ohne Fast Integration](https://astrotreff.de/forum/index.php?thread%2F291055-pixinsight-stacking-wbpp-mit-und-ohne-fast-integration%2F=) *(résumé)* : normalisation globale seulement, écarts visibles ; pour des brouillons.
+- Officiel — [PixInsight, NEOWISE Comet Processing Notes](https://pixinsight.com/examples/NEOWISE) *(résumé)* : référence de LocalNormalization choisie sans l'artefact ; LN adapte le fond local de chaque pose à la référence.
+- Tutoriel — [astrohabu, NGC 2264](https://astrohabu.substack.com/p/ngc2264) *(résumé)* : LN à l'échelle 1024 contre gradients et voile, référence = pose au plus fort poids.
+- Demande de l'utilisateur (4 décembre 2026) : « local normalization ne peut pas me causer des problèmes de gradient? »
 - Demande de l'utilisateur (4 décembre 2026) : « 0.95 ou 1 alors ? Et le fast mode, il perd en qualite? »
 - Tutoriel — [Star-watcher, drizzle](https://www.star-watcher.ch/image-processing/drizzle-integration/) : critère FWHM < 2 px, 15 à 20 poses dithérées.
 - Tutoriel — [Telescope Live, corriger les défauts des images](https://telescope.live/blog/correcting-image-data-problems-pixinsight) (relu le 30 septembre 2026) : Hot sigma « around 2.2 to 2.5 », Cold sigma laissé à 0. L'ancien tutoriel sur CosmeticCorrection dans WBPP (telescope.live/tutorials/enhanced-automated-wbpp-cosmeticcorrection) renvoie désormais 404.
