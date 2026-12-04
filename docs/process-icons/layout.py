@@ -17,7 +17,7 @@ PHASE_PREFIX = {('SHO', 'Etoiles_NB_auto'): 3, ('SHO', 'Etoiles_NB_wainwright'):
 # en phase 3 aussi en HOO) ; RGB + SHO : toute la chaîne RGB_stars (MAS, SXT_RGB_etire, SCNR_etoiles_vert, Fermer_RGB, R_C_RGB_etoiles_rapide) en fin de phase 3
 PHASE_PREFIX.update({(p, b): 3 for p in ('SHO', 'HOO') for b in ('Etoiles_NB_auto', 'SCNR_etoiles_vert', 'SCNR_etoiles_violet', 'Saturation_grosses')})
 PHASE_PREFIX.update({(p, 'SCNR_SHO'): 7 for p in ('SHO', 'RSHO')})   # options P7 (14 novembre 2026)
-PHASE_PREFIX.update({('RSHO', b): 3 for b in ('MAS', 'SXT_RGB_etire', 'SCNR_etoiles_vert', 'SCNR_etoiles_violet', 'Saturation_grosses', 'Fermer_RGB', 'C_RGB_etoiles_rapide')})   # SHO sans RGB : étoiles faites en phase 3 (demande de l'utilisateur, 20 octobre 2026)
+PHASE_PREFIX.update({(p, b): 3 for p in ('RSHO', 'RHOO') for b in ('MAS', 'SXT_RGB_etire', 'SCNR_etoiles_vert', 'SCNR_etoiles_violet', 'Saturation_grosses', 'Fermer_RGB', 'C_RGB_etoiles_rapide')})   # SHO sans RGB : étoiles faites en phase 3 (demande de l'utilisateur, 20 octobre 2026)
 
 PHASE = {
     'Renommer_auto': 1, 'LinearPatternSubtraction': 1, 'WBPP': 1, 'CC_auto': 1, 'DynamicCrop': 1, 'Combinaison_RGB': 1, 'DualBand_H': 1, 'DualBand_O': 1,
@@ -38,7 +38,7 @@ PHASE = {
     'Finition_LHE3': 6, 'SynthL': 1, 'SynthL_vers_L': 1, 'MAS_L': 4, 'Etoiles_NB_wainwright': 7,   # veille du 21 novembre 2026
 }
 
-NB = ('RSHO', 'SHO', 'HOO')
+NB = ('RSHO', 'SHO', 'HOO', 'RHOO')   # RHOO = RGB + HOO (étoiles RGB), demande de l'utilisateur du 4 décembre 2026
 LUM = ('LRGB', 'LHA')   # workflows avec luminance : par défaut Statistical Stretch sur le RGB, GHS sur L
 OPT = {'C_H_dans_L', 'Finition_LHE3', 'SynthL', 'SynthL_vers_L', 'MAS_L', 'Etoiles_NB_wainwright', 'GraXpert', 'Magenta_moins', 'Voile_PS', 'Temperature_PS_5', 'Temperature_PS_10', 'Turbo_palette', 'Gradient_auto_graxpert_rapide', 'Turbo_debut_graxpert', 'Turbo_fin', 'NBN_SHO_doux', 'C_Ha_RGB_rapide', 'Look_Lightroom', 'C_Stat_canaux_rapide', 'MAS_light', 'C_Lineaire_rapide', 'MAS_canaux', 'C_MAS_canaux_rapide', 'C_Palette_rapide', 'C_RGB_etoiles_rapide', 'Continuum_SHO', 'Copie_RGB_continuum', 'SXT_RGB_continuum', 'C_Continuum_prep', 'C_NB_renommer', 'C_Continuum_fin', 'NXT_H', 'NXT_O_S', 'Main_continuum', 'ImageSolver_seul', 'EZ_Soft_Stretch', 'Turbo_debut', 'H_dans_RGB', 'C_P3_rapide', 'Finition_saturee', 'Boost_finition_light', 'Boost_finition', 'WBPP', 'CC_auto', 'Find_Background', 'LinearFit_ref_H', 'H_dans_L', 'NBRGBCombination', 'HDRMT_30', 'HDRMT_40', 'HDRMT_50', 'HDRMT_eclat', 'Boost_final', 'Fond_desature', 'NXT_final', 'NXT_final_doux', 'NXT_final_fort', 'Fond_auto_clair', 'Nettoyage_sans_etoiles', 'Couleur_selective_SHO', 'Couleur_selective_SHO_2', 'Couleur_selective_SHO_3', 'ICC_sRGB', 'Export_Photoshop', 'Lecture_Photoshop', 'Fermer_tout', 'Gradient_auto_rapide', 'Boost_final_doux', 'SXT_non_lineaire', 'C_Fin_rapide', 'C_Etoiles_fond_rapide', 'Mode_rapide', 'C_Preparation_rapide', 'C_RGB_rapide', 'C_LRGB_rapide', 'C_L_rapide', 'STF', 'C_RGB_couleur_rapide', 'C_H_rapide', 'C_RGB_fin_rapide',
        'MT_etoiles', 'Halo_B_Gon', 'Etoiles_plafond', 'Saturation_grosses', 'SCNR_etoiles_violet', 'Etoiles_grosses', 'CorrectMagentaStars', 'SCNR_SHO', 'CloneStamp', 'Taches_fond', 'Perfect_Palette_Picker', 'NBColourMapper', 'H_en_luminance',
@@ -240,6 +240,9 @@ CONTAINERS = {
     'HOO': [('C_HOO_lineaire', "l'image HOO combinée, linéaire : BXT, SXT (étoiles à part), puis NXT sur l'image sans étoiles", ['BXT_NB', 'SXT_lineaire', 'NXT_NB']),
             ('C_Extraction_HOO', "l'image HOO sans étoiles", ['Extraire_H', 'Extraire_O']),
             ('C_Extraction_etoiles', "l'image d'étoiles HOO, linéaire", ['Extraire_H_stars', 'Extraire_O_stars']), _FIN_G],
+    'RHOO': [('C_HOO_lineaire', "l'image HOO combinée, linéaire : BXT, SXT (étoiles à part, non utilisées), puis NXT sur l'image sans étoiles", ['BXT_NB', 'SXT_lineaire', 'NXT_NB']),
+             ('C_Extraction_HOO', "l'image HOO sans étoiles", ['Extraire_H', 'Extraire_O']),
+             ('C_RGB_lineaire', "l'image RGB combinée, linéaire, gradient retiré (étoiles gardées) : BXT Correct Only, SPCC, BXT, NXT", ['BXT_CorrectOnly', 'SPCC', 'BXT_RGB', 'NXT_RGB']), _FIN_G],
 }
 
 
@@ -309,6 +312,15 @@ for _p in ('SHO', 'RSHO'):
 for _p in ('SHO', 'RSHO', 'HOO'):   # turbos du début jusqu'à la palette (14 novembre 2026)
     WHEN_PREFIX[(_p, 'Turbo_debut')] = "MODE TURBO, phases 1 à 5 en un clic (préparation, gradient, phase linéaire, Statistical Stretch, palette) : masters seuls ouverts, Conteneurs du workflow chargé, double-clic puis Apply Global ; ensuite GLISSE R_C_Fin_rapide (P6) sur l'image créée"
     WHEN_PREFIX[(_p, 'Turbo_debut_graxpert')] = "comme T_Turbo_debut (phases 1 à 5) mais avec GraXpert au lieu de GradientCorrection : Lune ou gradient qui résiste ; risque d'enlever des voiles faibles"
+
+# RGB + HOO (4 décembre 2026) : textes du HOO
+for (_p, _b), _t in list(WHEN_PREFIX.items()):
+    if _p == 'HOO' and ('RHOO', _b) not in WHEN_PREFIX:
+        WHEN_PREFIX[('RHOO', _b)] = _t
+WHEN_PREFIX[('RHOO', 'Turbo_debut')] = WHEN_PREFIX[('HOO', 'Turbo_debut')].replace("(préparation, gradient, phase linéaire,", "(préparation, gradient, phase linéaire, étoiles RGB_stars,")
+for _b in ('C_Preparation_rapide', 'MAS_light', 'C_Fin_rapide'):
+    WHEN_PREFIX[('RHOO', _b)] = WHEN_NB[_b].replace("en RGB + SHO", "en RGB + HOO").replace("(RGB + SHO, fin de phase 3)", "(fin de phase 3)").replace("(SHO_etire après NBN_SHO, ou l'image de ta palette)", "(HOO_etire après NBN_HOO, ou l'image de ta palette)")
+WHEN_PREFIX[('RHOO', 'SCNR_etoiles_vert')] = "étoiles vertes : sur RGB_stars, avant Etoiles_screen ; glisse sur n'importe quelle image"
 
 def when(prefix, base):
     if (prefix, base) in WHEN_PREFIX:

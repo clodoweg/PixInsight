@@ -191,6 +191,7 @@ Légende :
 
 ## Icônes de process (docs/process-icons)
 
+- Demande de l'utilisateur (4 décembre 2026) : « J'ai besoin que tu me crées un HOORGB qui fasse la même chose que le HOO et rajoute les étoiles RGB comme le SHO RGB » (Conteneurs-RGB-HOO.xpsm).
 - Tutoriel — [theAstroShed, icônes de process](https://github.com/jamiesmith/pixinsight-icons) : fichiers `.xpsm` générés par PixInsight 1.9.3, utilisés comme modèles (format, noms de paramètres, versions, valeurs d'énumération) ; formules Foraxx identiques à celles de la fiche ; formules de Bill Blanshan version 3 avec leurs commentaires d'origine (`FromLukeAndBill.xpsm`) ; noms internes des réglages de NarrowbandNormalization ; modèles de SPCC (Average Spiral Galaxy), GradientCorrection, GHS (énumérations ST_GeneralisedHyperbolic, SC_RGB, CT_RGBBlend), CurvesTransformation ; descriptions et icônes-notes NoOperation.
 - Officiel — [AutoIntegrate, code source](https://github.com/jarmoruuth/AutoIntegrate) : opérateur `Selection` de MorphologicalTransformation et masque circulaire 5×5.
 
@@ -517,6 +518,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- RGB + HOO (4 décembre 2026) : workflow généré par combinaison du HOO et de la chaîne d'étoiles du RGB + SHO, non testé dans PixInsight.
 - Fast Integration (4 décembre 2026) : la pondération par la qualité a peut-être été ajoutée depuis 1.8.9-2 (annoncée « future version ») ; seuil d'activation automatique (150 poses) non relu dans WBPP 1.9.6.
 - Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; effet exact du critère Eccentricity de WBPP quand la valeur reste à 0 (rejet de tout supposé) et emplacement de SubframeSelector dans 1.9.6 non relus.
 - WBPP, NGC 1365 (3 décembre 2026, journal de l'utilisateur ; question « dans WBPP, je dois tout le temps mettre normal normalization ? ») : cause de l'échec de registration (image de référence aberrante, poids relatifs) : déduction de la fiche d'après le journal, à confirmer en ouvrant l'image de référence ; association des darks par durée et non par gain : constatée dans le journal, règle de WBPP non relue.

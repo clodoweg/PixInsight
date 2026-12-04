@@ -1776,12 +1776,53 @@ for _st in (sho, hoo):
     _x = _x.replace(_a, _a.replace('nbtorgb', 'wainwright')).replace('id="Etoiles_NB_auto_instance"', 'id="Etoiles_NB_wainwright_instance"', 1)
     insert_after(_st, 'Etoiles_NB_auto', [(('Etoiles_NB_wainwright', _x), '')])
 
+# ---------------------------------------------------------------- RGB + HOO
+# RGB + HOO (demande de l'utilisateur, 4 décembre 2026 : « un HOORGB qui fasse la même chose que le HOO et rajoute les étoiles RGB
+# comme le SHO RGB ») : copie du HOO final ; étoiles narrowband (HOO_stars extraites, Etoiles_NB_auto et ses options) remplacées par la
+# chaîne RGB_stars du RGB + SHO (Combinaison_RGB en P1, SPFC_RGB_filtres + MGC_MARS sur RGB en P2, C_RGB_lineaire puis MAS, SXT_RGB_etire,
+# SCNR_etoiles_vert, Fermer_RGB en fin de P3) ; Etoiles_screen au chemin principal comme en HOO ; pas de continuum (options du RGB + SHO)
+_SANS_ETOILES_NB = {'Extraire_H_stars', 'Extraire_O_stars', 'Etoiles_NB_auto', 'Etoiles_NB_wainwright', 'SCNR_etoiles_vert', 'SCNR_etoiles_violet',
+                    'Saturation_grosses', 'Etoiles_HOO', 'NB_to_RGB_Stars', 'Etoiles_HOO_synth', 'Star_Stretch'}
+rgbhoo = [x for x in hoo if x[0][0] not in _SANS_ETOILES_NB]
+def _remplace(steps, base, item):
+    i = next(k for k, (it, d) in enumerate(steps) if it[0] == base)
+    steps[i] = item
+insert_before(rgbhoo, 'Solver_auto', [pick(rgbsho, 'Combinaison_RGB')])
+_remplace(rgbhoo, 'C_Preparation_rapide', pick(rgbsho, 'C_Preparation_rapide'))
+insert_before(rgbhoo, 'MGC_MARS', [pick(rgbsho, 'SPFC_RGB_filtres')])
+_remplace(rgbhoo, 'SXT_lineaire', (pick(hoo, 'SXT_lineaire')[0], D_SXT_LIN + " Sur l'image HOO : garde le fond sans étoiles (les étoiles viendront du RGB)."))
+insert_after(rgbhoo, 'Extraire_O', [pick(rgbsho, b) for b in ('BXT_CorrectOnly', 'Find_Background', 'SPCC', 'BXT_RGB', 'NXT_RGB')])
+_LIN_RHOO = [lineaire_rapide('Combinaison_HOO>H'), fermer('Fermer_masters', 'H, O'),
+             lineaire_rapide('C_HOO_lineaire>HOO ; C_Extraction_HOO>HOO ; C_RGB_lineaire>RGB'), fermer('Fermer_lineaires', 'HOO, HOO_stars')]
+_ETOILES_RGB = [lineaire_rapide('MAS*>RGB ; SXT_RGB_etire>RGB'), script('SCNR_etoiles_vert', ''), fermer('Fermer_RGB', 'RGB')]
+_remplace(rgbhoo, 'C_Lineaire_rapide', (cont('C_Lineaire_rapide', _LIN_RHOO), ''))
+insert_before(rgbhoo, 'STF', [pick(rgbsho, b) for b in ('MAS', 'SXT_RGB_etire', 'SCNR_etoiles_vert', 'SCNR_etoiles_violet', 'Saturation_grosses', 'Fermer_RGB', 'C_RGB_etoiles_rapide')])
+# image d'étoiles : RGB_stars (Etoiles_screen, Etoiles_reduites, Nettoyage_sans_etoiles)
+for _b in ('Etoiles_screen', 'Etoiles_reduites', 'Nettoyage_sans_etoiles'):
+    (_n, _x), _d = pick(rgbhoo, _b)
+    assert 'NBtoRGB_stars' in _x, _b
+    _remplace(rgbhoo, _b, ((_n, _x.replace('NBtoRGB_stars', 'RGB_stars')), _d.replace('NBtoRGB_stars', 'RGB_stars')))
+# turbos (P1 à P5) : préparation avec Combinaison_RGB, gradient, phase linéaire avec C_RGB_lineaire, étoiles RGB, puis Stat_canaux et palette HOO
+_pal_rhoo = cont('Turbo_palette', [_stat_vues('H,O'), lineaire_rapide('HOO_simple>H ; NBN_HOO*>HOO_etire')])[1]
+for _b, _grad in (('Turbo_debut', 'Gradient_auto_rapide'), ('Turbo_debut_graxpert', 'Gradient_auto_graxpert_rapide')):
+    _t = cont(_b, [pick(rgbhoo, 'Renommer_auto')[0], pick(rgbhoo, 'LinearPatternSubtraction')[0], rgb_comb_item()[0], gc_solver('Solver_auto', tout=False),
+                   script(_grad, '')] + _LIN_RHOO + _ETOILES_RGB)
+    _remplace(rgbhoo, _b, ((_b, _merge_cont('__ID__', _t[1], _pal_rhoo)), ''))
+assert not any('NBtoRGB_stars' in it[1] for it, d in rgbhoo), [it[0] for it, d in rgbhoo if 'NBtoRGB_stars' in it[1]]
+RAPIDE_NOTE['RHOO'] = dict(RAPIDE_NOTE['HOO'])
+RAPIDE_NOTE['RHOO'][1] = _NB_RAP1 % ", Combinaison_RGB comprise (RGB des étoiles)"
+RAPIDE_NOTE['RHOO'][2] = RAPIDE_NOTE['HOO'][2].replace("(H, O)", "(H, O et RGB)")
+RAPIDE_NOTE['RHOO'][3] = ("R_C_Lineaire_rapide (double-clic puis Apply Global) à la place de toute la phase 3 : combinaison, C_HOO_lineaire (BXT, SXT, NXT), extraction des canaux (vues H, O linéaires sans étoiles) ; "
+                          "aussi C_RGB_lineaire sur RGB (BXT Correct Only, SPCC, BXT, NXT : RGB reste linéaire avec ses étoiles) ; masters et images linéaires inutiles fermés ; "
+                          "puis R_C_RGB_etoiles_rapide (double-clic puis Apply Global) à la place de MAS, SXT_RGB_etire, SCNR_etoiles_vert et Fermer_RGB : crée RGB_stars, ferme le RGB sans étoiles")
+
 for fn, pre, title, steps in [
     ('Workflow-LRGB.xpsm', 'LRGB', 'Workflow LRGB', lrgb),
     ('Workflow-LHaRGB.xpsm', 'LHA', 'Workflow LHaRGB', lhargb),
     ('Workflow-RGB-SHO.xpsm', 'RSHO', 'Workflow RGB + SHO (étoiles RGB)', rgbsho),
     ('Workflow-SHO-sans-RGB.xpsm', 'SHO', 'Workflow SHO sans RGB', sho),
     ('Workflow-HOO.xpsm', 'HOO', 'Workflow HOO', hoo),
+    ('Workflow-RGB-HOO.xpsm', 'RHOO', 'Workflow RGB + HOO (étoiles RGB)', rgbhoo),
 ]:
     print(fn, 'principal, options, avec conteneurs :', write(fn, pre, title, steps))
 

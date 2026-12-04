@@ -6,7 +6,7 @@ Source de référence pour répondre aux questions de l'utilisateur et modifier 
 
 | Question | Fichier |
 |---|---|
-| Que fait l'icône X, ses réglages exacts, sa place, sa description | `icones-LRGB.md`, `icones-LHaRGB.md`, `icones-RGB-SHO.md`, `icones-SHO-sans-RGB.md`, `icones-HOO.md` (GÉNÉRÉS depuis les xpsm : toujours à jour) |
+| Que fait l'icône X, ses réglages exacts, sa place, sa description | `icones-LRGB.md`, `icones-LHaRGB.md`, `icones-RGB-SHO.md`, `icones-SHO-sans-RGB.md`, `icones-HOO.md`, `icones-RGB-HOO.md` (GÉNÉRÉS depuis les xpsm : toujours à jour) |
 | Ordre des étapes, pourquoi, mode rapide, images fermées, finition, standards couleur et étoiles | `workflows.md` |
 | Réglages d'un outil, symptôme → correction, méthode | `outils.md` |
 | GHS en détail, réduction d'étoiles Blanshan, masques, règles d'or | `techniques.md` |

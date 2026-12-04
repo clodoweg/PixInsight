@@ -498,3 +498,39 @@ for _p in ('LRGB', 'LHA'):
     V[(_p, 'ImageSolver')] = (S['ImageSolver'][0].replace("focale 2 939 mm", "focale 2 957,413 mm").replace("catalogue LOCAL Gaia DR3/SP", "catalogue EN LIGNE PPMXL (VizieR ; le local Gaia DR3/SP échouait sur les champs de galaxies, 20 novembre 2026) au lieu du catalogue local Gaia DR3/SP"),
                               S['ImageSolver'][1], ["échec en ligne (serveur VizieR en panne) -> bouton base de données à côté de PPMXL dans la fenêtre d'ImageSolver : choisis un autre miroir"] + list(S['ImageSolver'][2]))
 
+
+# RGB + HOO (demande de l'utilisateur, 4 décembre 2026 : « un HOORGB qui fasse la même chose que le HOO et rajoute les étoiles RGB comme le
+# SHO RGB ») : textes du HOO ; chaîne des étoiles RGB (P1 à P3) reprise du RGB + SHO ; textes propres ci-dessous
+for (_p, _b), _t in list(V.items()):
+    if _p == 'HOO' and ('RHOO', _b) not in V:
+        V[('RHOO', _b)] = _t
+def _rhoo(t):
+    """Texte du RGB + SHO adapté au RGB + HOO."""
+    for a, b in (("Conteneurs-RGB-SHO", "Conteneurs-RGB-HOO"), ("S, H, O, R, G, B", "H, O, R, G, B"), ("(S, H, O et RGB)", "(H, O et RGB)"),
+                 ("SHO combinée", "HOO combinée"), ("utilise le rapide du SHO sans RGB", "utilise le rapide du HOO"), (", après le continuum éventuel (il veut le RGB linéaire)", "")):
+        t = t.replace(a, b)
+    return t
+for _b in ('Combinaison_RGB', 'SPFC_RGB_filtres', 'MGC_MARS', 'BXT_CorrectOnly', 'Find_Background', 'SPCC', 'BXT_RGB', 'NXT_RGB', 'MAS', 'SXT_RGB_etire',
+           'SCNR_etoiles_vert', 'SCNR_etoiles_violet', 'Saturation_grosses', 'Fermer_RGB', 'C_RGB_etoiles_rapide', 'C_Preparation_rapide', 'Solver_auto', 'ImageSolver', 'SXT_lineaire'):
+    _k = ('RSHO', _b) if ('RSHO', _b) in V else None
+    if _k:
+        _t = V[_k]
+        V[('RHOO', _b)] = (_rhoo(_t[0]), _rhoo(_t[1]), [_rhoo(x) for x in _t[2]])
+    else:
+        V.pop(('RHOO', _b), None)   # texte commun (S) : celui du RGB + SHO
+V[('RHOO', 'Etoiles_screen')] = ("~((~$T) * (~RGB_stars)), sur l'image elle-même", "glisse sur l'image HOO sans étoiles finale (tmp_PS si tu es passé par Photoshop), après NXT_dernier ; étoiles RGB étirées nommées RGB_stars (fin de phase 3)", ["étoiles trop présentes -> Etoiles_reduites (option) à la place", "autre nom d'étoiles -> corrige-le dans la formule"])
+V[('RHOO', 'Etoiles_reduites')] = ("S = 0,20 ; screen + réduction Blanshan avec RGB_stars, sur l'image elle-même", "à la place d'Etoiles_screen : glisse sur l'image HOO sans étoiles finale", ["étoiles encore grosses -> S 0,15", "pour recommencer -> Ctrl+Z"])
+V[('RHOO', 'Nettoyage_sans_etoiles')] = tuple(x.replace('NBtoRGB_stars', 'RGB_stars') if isinstance(x, str) else x for x in V[('HOO', 'Nettoyage_sans_etoiles')])
+V[('RHOO', 'C_Lineaire_rapide')] = ("conteneur de scripts : Lineaire_auto lance Combinaison_HOO (crée HOO) ; Fermer_vues ferme les masters H, O ; Lineaire_auto lance C_HOO_lineaire sur HOO (BXT_NB, SXT_lineaire, NXT_NB 0,75), C_Extraction_HOO sur HOO (crée H, O sans étoiles) et C_RGB_lineaire sur RGB (BXT Correct Only, SPCC, BXT, NXT 0,80 : RGB reste linéaire avec ses étoiles) ; Fermer_vues ferme HOO et HOO_stars",
+                                    "après R_Gradient_auto_rapide (ou la phase 2), double-clic puis Apply Global (pas en glissant) ; Conteneurs-RGB-HOO chargé (icônes E## lancées par Lineaire_auto) ; masters FERMÉS sans enregistrer : enregistre-les avant ; RGB combinée et résolue (R_C_Preparation_rapide ou phase 1-2) ; ensuite R_C_RGB_etoiles_rapide (ou MAS, SXT_RGB_etire, SCNR_etoiles_vert, Fermer_RGB) sur RGB, puis GHS_1_premier sur H",
+                                    ["une étape en erreur -> la console dit laquelle ; fais la suite au chemin principal à partir de cette icône", "pas de RGB ouverte -> l'étape C_RGB_lineaire s'arrête : fais-la au chemin principal", "BXT, SXT ou NXT à changer -> double-clic sur le conteneur linéaire du chemin principal (c'est lui qui est lancé)"])
+_TD_RHOO = ("Renommer_auto, LinearPatternSubtraction, Combinaison_RGB, Solver_auto (RGB seulement, = R_C_Preparation_rapide) ; %s ; Lineaire_auto Combinaison_HOO, masters H, O fermés, Lineaire_auto C_HOO_lineaire, C_Extraction_HOO et C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT sur RGB), HOO et HOO_stars fermées (= R_C_Lineaire_rapide) ; "
+            "Lineaire_auto MAS et SXT_RGB_etire sur RGB, SCNR vert sur RGB_stars, RGB fermé (= R_C_RGB_etoiles_rapide) ; PUIS phases 4 et 5 : Statistical Stretch de H et O (Stat_canaux), HOO_simple et NBN_HOO ; résultat : HOO_etire et RGB_stars étirée")
+_TD_A = "masters H, O, R, G, B seuls ouverts (enregistrés : ils sont fermés sans enregistrer) ; Conteneurs-RGB-HOO chargé ; double-clic puis Apply Global (pas en glissant) ; ENSUITE glisse R_C_Fin_rapide (P6) sur HOO_etire, puis la phase 7"
+V[('RHOO', 'Turbo_debut')] = ("conteneur, en une fois : " + _TD_RHOO % "Gradient_auto (= R_Gradient_auto_rapide, RGB comprise)", _TD_A,
+                              ["une étape échoue -> la console dit laquelle ; lance les icônes R_ une par une pour voir où", "gradient mal retiré (O, Lune) -> R_C_Preparation_rapide, la phase 2 du chemin principal (MGC + MARS), puis R_C_Lineaire_rapide", "s'arrêter à la phase 3 -> R_C_Preparation_rapide, R_Gradient_auto_rapide, R_C_Lineaire_rapide et R_C_RGB_etoiles_rapide un par un"])
+V[('RHOO', 'Turbo_debut_graxpert')] = ("conteneur, en une fois : " + _TD_RHOO % "GraXpert (Gradient_auto.js, outil = graxpert) au lieu de GradientCorrection, RGB comprise", _TD_A,
+                                       ["une étape échoue -> lance les icônes R_ une par une pour voir laquelle", "« process GraXpert absent » -> installe le module et l'application GraXpert"])
+V[('RHOO', 'C_Fin_rapide')] = (V[('HOO', 'C_Fin_rapide')][0], "glisse sur l'image sans étoiles après la palette (HOO_etire après NBN_HOO) ; ensuite la phase 7 au chemin principal", V[('HOO', 'C_Fin_rapide')][2])
+V[('RHOO', 'Gradient_auto_rapide')] = tuple(x.replace('RGB aussi en RGB + SHO', 'RGB aussi en RGB + HOO').replace('Combinaison_SHO (ou Combinaison_HOO)', 'Combinaison_HOO') if isinstance(x, str) else x for x in V[('NB', 'Gradient_auto_rapide')])
+NB = NB + ('RHOO',)

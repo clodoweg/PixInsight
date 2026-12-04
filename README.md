@@ -18,7 +18,7 @@ Ensuite, réponds simplement à Claude avec ce que tu veux garder (par exemple �
 
 - **PC** : double-clic sur `maj_pc.bat` (récupère le dépôt et copie les scripts dans PixInsight).
 - **Mac** : double-clic sur `maj_mac.command` (dans le Terminal : `./maj_mac.command`).
-- Puis, dans PixInsight, recharge le fichier d'icônes du workflow : `docs/process-icons/workflows/Conteneurs-LRGB.xpsm`, `Conteneurs-LHaRGB.xpsm`, `Conteneurs-RGB-SHO.xpsm`, `Conteneurs-SHO-sans-RGB.xpsm` ou `Conteneurs-HOO.xpsm`.
+- Puis, dans PixInsight, recharge le fichier d'icônes du workflow : `docs/process-icons/workflows/Conteneurs-LRGB.xpsm`, `Conteneurs-LHaRGB.xpsm`, `Conteneurs-RGB-SHO.xpsm`, `Conteneurs-SHO-sans-RGB.xpsm`, `Conteneurs-HOO.xpsm` ou `Conteneurs-RGB-HOO.xpsm`.
 - Une icône de script refusée après une mise à jour : double-clic dessus, efface le champ MD5, enregistre l'icône.
 
 ## Où trouver quoi

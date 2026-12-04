@@ -3,7 +3,7 @@
 import re, html, sys, os
 KB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kb')
 WF = [('LRGB','icones-LRGB.md','Galaxies LRGB'),('LHaRGB','icones-LHaRGB.md','Galaxies LHaRGB'),
-      ('RGB-SHO','icones-RGB-SHO.md','Nébuleuses RGB + SHO'),('SHO','icones-SHO-sans-RGB.md','SHO sans RGB'),('HOO','icones-HOO.md','HOO')]
+      ('RGB-SHO','icones-RGB-SHO.md','Nébuleuses RGB + SHO'),('SHO','icones-SHO-sans-RGB.md','SHO sans RGB'),('HOO','icones-HOO.md','HOO'),('RGB-HOO','icones-RGB-HOO.md','Nébuleuses RGB + HOO')]
 PH = {'P1':'Préparation','P2':'Gradient','P3':'Linéaire','P4':'Étirement','P5':'Couleur','P6':'Finition','P7':'Étoiles et fin'}
 
 def parse(fn):

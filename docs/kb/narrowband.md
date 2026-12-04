@@ -335,6 +335,18 @@ Anneau cœur rouge / halo cyan| Réduction d'étoiles, ou désaturation des halo
 Toutes blanches| Étirement trop fort : Stretch Factor plus bas, ou GHS avec HP  
 Étoiles trop présentes| Réduction d'étoiles après recombinaison
 
+## RGB + HOO (4 décembre 2026)
+
+Demande de l'utilisateur : « un HOORGB qui fasse la même chose que le HOO et rajoute les étoiles RGB comme le SHO RGB ». Fichier `Conteneurs-RGB-HOO.xpsm` (préfixe RHOO dans le générateur), fiche `icones-RGB-HOO.md`.
+
+- Construit à partir du HOO final (`rgbhoo`, bloc juste avant la boucle d'écriture de `make_workflows.py`) : mêmes étapes, mêmes réglages, même palette (HOO_simple, NBN_HOO), même P6 et P7 (Etoiles_screen au chemin principal, Etoiles_reduites en option).
+- Retirés : étoiles narrowband (extraction H_stars / O_stars, Etoiles_NB_auto, Etoiles_NB_wainwright, NB_to_RGB_Stars, note Etoiles_HOO, options SCNR et Saturation_grosses sur NBtoRGB_stars).
+- Ajoutés, repris du RGB + SHO : E02 Combinaison_RGB ; P2 SPFC_RGB_filtres + MGC_MARS sur RGB ; P3 C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT), puis en fin de P3 MAS, SXT_RGB_etire (crée RGB_stars), SCNR_etoiles_vert, Fermer_RGB ; options P3 SCNR_etoiles_violet, Saturation_grosses ; R_C_RGB_etoiles_rapide.
+- Image d'étoiles : RGB_stars dans Etoiles_screen, Etoiles_reduites, Nettoyage_sans_etoiles.
+- Rapides : R_C_Preparation_rapide avec Combinaison_RGB ; R_C_Lineaire_rapide avec C_RGB_lineaire (HOO et HOO_stars fermées) ; T_Turbo_debut et T_Turbo_debut_graxpert = P1 à P5, avec les étoiles RGB (R_C_RGB_etoiles_rapide) avant Stat_canaux et la palette.
+- Pas de continuum (options du RGB + SHO seulement, non utilisées).
+- Non testé dans PixInsight.
+
 ## Mode rapide narrowband (en cours, 8 octobre 2026)
 
 Demande de l'utilisateur (« Commence faire le premier rapide pour SHO, SHO RGB et HOO ») : les rapides se font phase par phase ; les colonnes ont un groupe P#_rapide, « pas encore de rapide » sauf en P1.

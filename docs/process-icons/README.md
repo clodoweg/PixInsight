@@ -4,7 +4,7 @@ Icônes prêtes à charger, réglages expliqués dans `docs/kb/`. Ce sont des **
 
 ## Charger
 
-1. Prends le fichier voulu dans `workflows/` (`Conteneurs-LRGB.xpsm`, `Conteneurs-LHaRGB.xpsm`, `Conteneurs-RGB-SHO.xpsm`, `Conteneurs-SHO-sans-RGB.xpsm`, `Conteneurs-HOO.xpsm`).
+1. Prends le fichier voulu dans `workflows/` (`Conteneurs-LRGB.xpsm`, `Conteneurs-LHaRGB.xpsm`, `Conteneurs-RGB-SHO.xpsm`, `Conteneurs-SHO-sans-RGB.xpsm`, `Conteneurs-HOO.xpsm`, `Conteneurs-RGB-HOO.xpsm`).
 2. PixInsight : clic droit sur l'espace de travail › *Process Icons* › *Load Process Icons*.
 3. Copie une fois tous les scripts de `scripts/` dans `src/scripts/clodoweg/` de PixInsight.
 
