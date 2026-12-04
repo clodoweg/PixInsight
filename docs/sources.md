@@ -195,6 +195,12 @@ Légende :
 - Forum — [PixInsight, Fast Integration dans WBPP](https://pixinsight.com/forum/index.php?threads/fast-integration-option-within-wbpp-what-does-it-do.23150/) : l'option lance le process FastIntegration.
 - Tutoriel — [Chaotic Nebula, ImageIntegration](https://chaoticnebula.com/pixinsight-image-integration/) : Percentile clipping pour moins de 10 images, Winsorized sigma clipping pour les lots plus importants.
 - Forum — [PixInsight, réjection ESD choisie automatiquement par WBPP](https://pixinsight.com/forum/index.php?threads%2Fwbpp-rejection-method-auto-selected-generalized-extreme-studentized-deviate.20180%2F=) : ESD pour les grands lots.
+- Officiel — [PixInsight Reference Documentation](https://pixinsight.com/doc/) *(résumé)* : SubframeSelector, évaluation, sélection et pondération des poses par mesures de qualité.
+- Forum — [AstroBin, Using subframe selector properly](https://ssr.app.astrobin.com/forum/topic/49933/pixinsight-using-subframe-selector-properly) *(résumé)* : Eccentricity ≤ 0,5 en général, plus haute si peu d'étoiles ; calibrer avant de mesurer (pixels chauds).
+- Forum — [AstroBin, FWHM vs Eccentricity](https://ssr.app.astrobin.com/forum/topic/157348/fwhm-vs-eccentricity-how-to-filter-the-good-frame-in-subframe-selector-in-pi) *(résumé)* : FWHM = taille, Eccentricity = forme ; rejet vers 0,6 ; meilleur seeing = suivi plus visible.
+- Forum — [AstroBin, WBPP Frame Selector (new)](https://ssr.app.astrobin.com/forum/topic/216385/wbpp-frame-selector-new-how-do-you-decide-which-frames-to-reject) *(résumé)* : sélection interactive des poses dans WBPP (2026).
+- Tutoriel — [Deep Sky Colors, SubframeStudio](https://www.deepskycolors.com/astro/docs/tools/SubframeStudio/SubframeStudio.html) *(résumé)* : script tiers (PixInsight 1.9.3+), FWHM, Eccentricity, blink, seuils, expressions de SubframeSelector.
+- Demande de l'utilisateur (4 décembre 2026) : « comment faire sur des fichiers bruts pour distinguer les images qui ont eu une erreur de suivi ? »
 
 ## Ton matériel
 
@@ -496,6 +502,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; nom exact du « Frame selector » de WBPP et emplacement de SubframeSelector dans 1.9.6 non relus.
 - WBPP, NGC 1365 (3 décembre 2026, journal de l'utilisateur ; question « dans WBPP, je dois tout le temps mettre normal normalization ? ») : cause de l'échec de registration (image de référence aberrante, poids relatifs) : déduction de la fiche d'après le journal, à confirmer en ouvrant l'image de référence ; association des darks par durée et non par gain : constatée dans le journal, règle de WBPP non relue.
 
 - Etoiles_L (3 décembre 2026) : part de L 0,5, saturation 0,5, étirement automatique de L_stars par la moyenne, syntaxe `RGB_stars[0]` dans PixelMath ; pas encore testé dans PixInsight (voir « Standard des étoiles LRGB »).
