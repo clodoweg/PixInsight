@@ -40,6 +40,11 @@ Légende :
 - Forum — [PixInsight, output pedestal dans WBPP](https://pixinsight.com/forum/index.php?threads/wbpp-output-pedestal-setting.20457/)
 - Forum — [PixInsight, réjection ESD](https://pixinsight.com/forum/index.php?threads%2Fwbpp-rejection-method-auto-selected-generalized-extreme-studentized-deviate.20180%2F=)
 - Tutoriel — [Chaotic Nebula, normalisation locale](https://chaoticnebula.com/pixinsight-local-normalization/)
+- Forum — [PixInsight, CFA drizzle drop-shrink parameter](https://pixinsight.com/forum/index.php?threads/cfa-drizzle-drop-shrink-parameter.20658/) (lu le 4 décembre 2026) : Juan Conejero, drizzle « the only way to achieve optimal results in all cases, with undersampled and well-sampled data » (pas d'interpolation) ; autres membres : drop shrink 1,0 à scale 1.
+- Tutoriel — [Chaotic Nebula, Drizzle Integration](https://chaoticnebula.com/pixinsight-drizzle-integration/) (lu le 4 décembre 2026) : drop shrink 0,9 « common starting point », moins de 0,9 = artefacts ; au moins 30 poses ; fichiers ×4 à scale 2.
+- Forum — [Cloudy Nights, CFA drizzle not good](https://www.cloudynights.com/forums/topic/760728-pixinsight-cfa-drizzle-not-good-at-all-what-am-i-doing-wrong/) *(résumé)* : sur données suréchantillonnées, pas de gain de détail, fond moins bon ; scale 1 + drop 1 si pas sous-échantillonné (W. Keller).
+- Officiel — [Fruchter et Hook, Drizzle](https://arxiv.org/abs/astro-ph/9808087) *(résumé)* : méthode pour images sous-échantillonnées ; ne rehausse pas les hautes fréquences supprimées par l'optique.
+- Demande de l'utilisateur (4 décembre 2026) : « vérifie pour le drizzle ».
 - Tutoriel — [Star-watcher, drizzle](https://www.star-watcher.ch/image-processing/drizzle-integration/) : critère FWHM < 2 px, 15 à 20 poses dithérées.
 - Tutoriel — [Telescope Live, corriger les défauts des images](https://telescope.live/blog/correcting-image-data-problems-pixinsight) (relu le 30 septembre 2026) : Hot sigma « around 2.2 to 2.5 », Cold sigma laissé à 0. L'ancien tutoriel sur CosmeticCorrection dans WBPP (telescope.live/tutorials/enhanced-automated-wbpp-cosmeticcorrection) renvoie désormais 404.
 - Tutoriel — [Chaotic Nebula, CosmeticCorrection](https://chaoticnebula.com/cosmetic-correction/) : régler le Hot sigma avec l'aperçu en temps réel, sans être trop agressif (sinon du vrai signal est modifié).

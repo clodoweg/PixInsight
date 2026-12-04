@@ -86,7 +86,7 @@ Rejection
 
 - **Drizzle ×2** : Seulement si la FWHM est sous 2 pixels avec au moins 15 à 20 poses bien dithérées.
 
-- **Drizzle ×1 (question de l'utilisateur, 4 décembre 2026 : scale 1, drop shrink 0,95)** : possible ; pour le CDK17 (FWHM ≈ 7 à 11 px) gain de netteté minime, un peu plus de bruit, plus de temps et de disque ; drop shrink 0,95 ≈ 1,0. Utile surtout contre les artefacts d'interpolation et avec beaucoup de poses dithérées. Non vérifié sur ses images.
+- **Drizzle ×1 (question de l'utilisateur, 4 décembre 2026 : scale 1, drop shrink 0,95 ; vérifié)** : position de l'éditeur (Juan Conejero, forum PixInsight) : le drizzle évite l'interpolation de l'alignement, « the only way to achieve optimal results in all cases, with undersampled and well-sampled data, with mosaiced and non-mosaiced data ». Donc drizzle ×1 conseillé même pour le CDK17 suréchantillonné, si les poses sont dithérées. Pas de gain de résolution à ce sampling (Fruchter et Hook : le drizzle ne recrée pas les détails effacés par l'optique) ; coût : temps, disque, un peu de SNR (forums). Drop shrink : 1,0 à scale 1 (forums) ; 0,9 « common starting point » (Chaotic Nebula) ; 0,95 entre les deux, sans effet visible attendu. Forums divisés (certains : pas de gain sur données suréchantillonnées, fond un peu moins bon).
 
 - **Autocrop** : Activé.
 
