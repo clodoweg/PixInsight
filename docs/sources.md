@@ -200,6 +200,9 @@ Légende :
 - Forum — [AstroBin, FWHM vs Eccentricity](https://ssr.app.astrobin.com/forum/topic/157348/fwhm-vs-eccentricity-how-to-filter-the-good-frame-in-subframe-selector-in-pi) *(résumé)* : FWHM = taille, Eccentricity = forme ; rejet vers 0,6 ; meilleur seeing = suivi plus visible.
 - Forum — [AstroBin, WBPP Frame Selector (new)](https://ssr.app.astrobin.com/forum/topic/216385/wbpp-frame-selector-new-how-do-you-decide-which-frames-to-reject) *(résumé)* : sélection interactive des poses dans WBPP (2026).
 - Tutoriel — [Deep Sky Colors, SubframeStudio](https://www.deepskycolors.com/astro/docs/tools/SubframeStudio/SubframeStudio.html) *(résumé)* : script tiers (PixInsight 1.9.3+), FWHM, Eccentricity, blink, seuils, expressions de SubframeSelector.
+- Forum — [AstroBin, Using WBPP is it still necessary to manually blink](https://ssr.app.astrobin.com/forum/topic/145930/using-wbpp-is-it-still-necessary-to-manually-blink-through-the-frames) *(résumé)* : poids minimal réglable dans WBPP ; tri Eccentricity / FWHM fait avant, dans SubframeSelector.
+- Forum — [AstroBin, WBPP process workflow](https://ssr.app.astrobin.com/forum/topic/76696/wbpp-process-workflow/) *(résumé)* : Eccentricity > 0,6 « never good » ; formule de poids sur FWHM, Eccentricity…
+- Demande de l'utilisateur (4 décembre 2026) : « dans WBPP je peux pas mettre un truc style ecc <0.7 ? »
 - Demande de l'utilisateur (4 décembre 2026) : « comment faire sur des fichiers bruts pour distinguer les images qui ont eu une erreur de suivi ? »
 
 ## Ton matériel

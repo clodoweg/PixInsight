@@ -103,6 +103,7 @@ Rejection
          * Repère (forums, non officiel) : Eccentricity ≤ 0,5 correcte, rejet au-delà d'environ 0,6 ; mieux : comparer à la médiane de la nuit (formule du type `Eccentricity < EccentricityMedian + 2*EccentricityMAD` ; exemple de la fiche, non vérifié). CDK17 suréchantillonné : FWHM en pixels élevée, Eccentricity fiable.
          * Dans WBPP : section Subframe Weighting / Frame selector (2026) ; le journal donne les poids : poses rejetées à 0,000 = à ouvrir.
          * Poses mauvaises : les déplacer dans un sous-dossier, pas les effacer.
+         * Seuil fixe du type `Eccentricity < 0.7` : pas dans WBPP (il n'a qu'un poids minimal et une formule de poids, d'après les forums) ; à mettre dans SubframeSelector (expression d'approbation, puis sortie des poses approuvées dans un dossier), puis WBPP sur ce dossier. Non vérifié dans WBPP 1.9.6.
 
 ## Phase linéaire commune
 Pour chaque master, avant toute combinaison et avant BXT.
