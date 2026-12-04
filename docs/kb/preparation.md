@@ -86,6 +86,8 @@ Rejection
 
 - **Drizzle ×2** : Seulement si la FWHM est sous 2 pixels avec au moins 15 à 20 poses bien dithérées.
 
+- **Drizzle ×1 (question de l'utilisateur, 4 décembre 2026 : scale 1, drop shrink 0,95)** : possible ; pour le CDK17 (FWHM ≈ 7 à 11 px) gain de netteté minime, un peu plus de bruit, plus de temps et de disque ; drop shrink 0,95 ≈ 1,0. Utile surtout contre les artefacts d'interpolation et avec beaucoup de poses dithérées. Non vérifié sur ses images.
+
 - **Autocrop** : Activé.
 
 - **Astrometric solution** : Activée (nécessaire à SPCC, SPFC et MGC).
