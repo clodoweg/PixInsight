@@ -202,6 +202,7 @@ Légende :
 - Tutoriel — [Deep Sky Colors, SubframeStudio](https://www.deepskycolors.com/astro/docs/tools/SubframeStudio/SubframeStudio.html) *(résumé)* : script tiers (PixInsight 1.9.3+), FWHM, Eccentricity, blink, seuils, expressions de SubframeSelector.
 - Forum — [AstroBin, Using WBPP is it still necessary to manually blink](https://ssr.app.astrobin.com/forum/topic/145930/using-wbpp-is-it-still-necessary-to-manually-blink-through-the-frames) *(résumé)* : poids minimal réglable dans WBPP ; tri Eccentricity / FWHM fait avant, dans SubframeSelector.
 - Forum — [AstroBin, WBPP process workflow](https://ssr.app.astrobin.com/forum/topic/76696/wbpp-process-workflow/) *(résumé)* : Eccentricity > 0,6 « never good » ; formule de poids sur FWHM, Eccentricity…
+- Capture de l'utilisateur (4 décembre 2026) : WBPP, fenêtre « Frame Selection Default Criteria » (FWHM, Eccentricity, PSF Signal Weight, Median, Stars, Custom ; appliquée hors mode Interactive).
 - Demande de l'utilisateur (4 décembre 2026) : « dans WBPP je peux pas mettre un truc style ecc <0.7 ? »
 - Demande de l'utilisateur (4 décembre 2026) : « comment faire sur des fichiers bruts pour distinguer les images qui ont eu une erreur de suivi ? »
 
@@ -505,7 +506,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
-- Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; nom exact du « Frame selector » de WBPP et emplacement de SubframeSelector dans 1.9.6 non relus.
+- Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; effet exact du critère Eccentricity de WBPP quand la valeur reste à 0 (rejet de tout supposé) et emplacement de SubframeSelector dans 1.9.6 non relus.
 - WBPP, NGC 1365 (3 décembre 2026, journal de l'utilisateur ; question « dans WBPP, je dois tout le temps mettre normal normalization ? ») : cause de l'échec de registration (image de référence aberrante, poids relatifs) : déduction de la fiche d'après le journal, à confirmer en ouvrant l'image de référence ; association des darks par durée et non par gain : constatée dans le journal, règle de WBPP non relue.
 
 - Etoiles_L (3 décembre 2026) : part de L 0,5, saturation 0,5, étirement automatique de L_stars par la moyenne, syntaxe `RGB_stars[0]` dans PixelMath ; pas encore testé dans PixInsight (voir « Standard des étoiles LRGB »).

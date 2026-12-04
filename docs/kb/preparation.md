@@ -103,7 +103,7 @@ Rejection
          * Repère (forums, non officiel) : Eccentricity ≤ 0,5 correcte, rejet au-delà d'environ 0,6 ; mieux : comparer à la médiane de la nuit (formule du type `Eccentricity < EccentricityMedian + 2*EccentricityMAD` ; exemple de la fiche, non vérifié). CDK17 suréchantillonné : FWHM en pixels élevée, Eccentricity fiable.
          * Dans WBPP : section Subframe Weighting / Frame selector (2026) ; le journal donne les poids : poses rejetées à 0,000 = à ouvrir.
          * Poses mauvaises : les déplacer dans un sous-dossier, pas les effacer.
-         * Seuil fixe du type `Eccentricity < 0.7` : pas dans WBPP (il n'a qu'un poids minimal et une formule de poids, d'après les forums) ; à mettre dans SubframeSelector (expression d'approbation, puis sortie des poses approuvées dans un dossier), puis WBPP sur ce dossier. Non vérifié dans WBPP 1.9.6.
+         * Seuil fixe dans WBPP (capture de l'utilisateur, 4 décembre 2026) : fenêtre « Frame Selection Default Criteria » (appliquée quand le mode Interactive est désactivé) : cases FWHM, Eccentricity, PSF Signal Weight, Median, Stars, Custom, chacune avec < / > et une valeur. Eccentricity `<` 0,70 = rejet des poses à étoiles ovales. Piège : case cochée avec la valeur 0,000 = toutes les poses rejetées (Eccentricity < 0 impossible). Autre voie : expression d'approbation de SubframeSelector, puis WBPP sur les poses approuvées.
 
 ## Phase linéaire commune
 Pour chaque master, avant toute combinaison et avant BXT.
