@@ -88,6 +88,8 @@ Rejection
 
 - **Drizzle ×1 (question de l'utilisateur, 4 décembre 2026 : scale 1, drop shrink 0,95 ; vérifié)** : position de l'éditeur (Juan Conejero, forum PixInsight) : le drizzle évite l'interpolation de l'alignement, « the only way to achieve optimal results in all cases, with undersampled and well-sampled data, with mosaiced and non-mosaiced data ». Donc drizzle ×1 conseillé même pour le CDK17 suréchantillonné, si les poses sont dithérées. Pas de gain de résolution à ce sampling (Fruchter et Hook : le drizzle ne recrée pas les détails effacés par l'optique) ; coût : temps, disque, un peu de SNR (forums). Drop shrink : 1,0 à scale 1 (forums) ; 0,9 « common starting point » (Chaotic Nebula) ; 0,95 entre les deux, sans effet visible attendu. Forums divisés (certains : pas de gain sur données suréchantillonnées, fond un peu moins bon).
 
+- **Fast Integration (question de l'utilisateur, 4 décembre 2026)** : perd en qualité. Équipe PixInsight (annonce 1.8.9-2) : pas de pondération par la qualité, réjection sur des sous-groupes seulement ; pour de très grands lots. Forums : normalisation globale (pas de normalisation locale). À désactiver pour les images finales (L de NGC 1365 : 336 poses ; WBPP l'active tout seul au-delà de 150 poses par groupe d'après psf-guard : vérifier le seuil). Pour aller plus vite : couper la normalisation locale plutôt. Drop shrink à scale 1 : 1,0 conseillé (pleine couverture, pas de gain de résolution à attendre de 0,95).
+
 - **Autocrop** : Activé.
 
 - **Astrometric solution** : Activée (nécessaire à SPCC, SPFC et MGC).

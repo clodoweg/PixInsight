@@ -45,6 +45,9 @@ Légende :
 - Forum — [Cloudy Nights, CFA drizzle not good](https://www.cloudynights.com/forums/topic/760728-pixinsight-cfa-drizzle-not-good-at-all-what-am-i-doing-wrong/) *(résumé)* : sur données suréchantillonnées, pas de gain de détail, fond moins bon ; scale 1 + drop 1 si pas sous-échantillonné (W. Keller).
 - Officiel — [Fruchter et Hook, Drizzle](https://arxiv.org/abs/astro-ph/9808087) *(résumé)* : méthode pour images sous-échantillonnées ; ne rehausse pas les hautes fréquences supprimées par l'optique.
 - Demande de l'utilisateur (4 décembre 2026) : « vérifie pour le drizzle ».
+- Officiel — [PixInsight 1.8.9-2 Released](https://pixinsight.com/forum/index.php?threads/pixinsight-1-8-9-2-released.21228/) *(résumé)* : FastIntegration sans pondération par la qualité, réjection sur des sous-groupes ; pour de très grands lots.
+- Forum — [Cloudy Nights, Fast Integration (perhaps a caution)](https://www.cloudynights.com/forums/topic/987211-pixinsight-fast-integration-perhaps-a-caution/) *(résumé)* et [Astrotreff, WBPP mit und ohne Fast Integration](https://astrotreff.de/forum/index.php?thread%2F291055-pixinsight-stacking-wbpp-mit-und-ohne-fast-integration%2F=) *(résumé)* : normalisation globale seulement, écarts visibles ; pour des brouillons.
+- Demande de l'utilisateur (4 décembre 2026) : « 0.95 ou 1 alors ? Et le fast mode, il perd en qualite? »
 - Tutoriel — [Star-watcher, drizzle](https://www.star-watcher.ch/image-processing/drizzle-integration/) : critère FWHM < 2 px, 15 à 20 poses dithérées.
 - Tutoriel — [Telescope Live, corriger les défauts des images](https://telescope.live/blog/correcting-image-data-problems-pixinsight) (relu le 30 septembre 2026) : Hot sigma « around 2.2 to 2.5 », Cold sigma laissé à 0. L'ancien tutoriel sur CosmeticCorrection dans WBPP (telescope.live/tutorials/enhanced-automated-wbpp-cosmeticcorrection) renvoie désormais 404.
 - Tutoriel — [Chaotic Nebula, CosmeticCorrection](https://chaoticnebula.com/cosmetic-correction/) : régler le Hot sigma avec l'aperçu en temps réel, sans être trop agressif (sinon du vrai signal est modifié).
@@ -511,6 +514,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- Fast Integration (4 décembre 2026) : la pondération par la qualité a peut-être été ajoutée depuis 1.8.9-2 (annoncée « future version ») ; seuil d'activation automatique (150 poses) non relu dans WBPP 1.9.6.
 - Erreurs de suivi (4 décembre 2026) : seuils Eccentricity 0,5 / 0,6 = forums seulement ; formule médiane + 2 MAD = exemple de la fiche ; effet exact du critère Eccentricity de WBPP quand la valeur reste à 0 (rejet de tout supposé) et emplacement de SubframeSelector dans 1.9.6 non relus.
 - WBPP, NGC 1365 (3 décembre 2026, journal de l'utilisateur ; question « dans WBPP, je dois tout le temps mettre normal normalization ? ») : cause de l'échec de registration (image de référence aberrante, poids relatifs) : déduction de la fiche d'après le journal, à confirmer en ouvrant l'image de référence ; association des darks par durée et non par gain : constatée dans le journal, règle de WBPP non relue.
 
