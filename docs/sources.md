@@ -1676,3 +1676,12 @@ Demandes de l'utilisateur : « Dans LHRGB je ne peux pas integrer le H avec L po
 - Fait : option Opt_C_H_dans_L (LHaRGB seul, P3) : Lineaire_auto lance E13_SXT_L_lineaire sur HaNB, puis Opt_H_dans_L (copie puis recopie, Ctrl+Z) sur L. LRGB inchangé.
 - Raisonnement de la fiche, sans source externe nouvelle : HaNB = H − continuum (code de ContinuumSubtraction.js déjà noté plus haut) ; résidus d'étoiles dus aux couleurs et PSF différentes entre H et R. SXT sur une image grise linéaire : usage déjà fait sur L (SXT_L_lineaire).
 - Non vérifié : SXT peut retirer des nœuds HII compacts de HaNB ; pas encore testé dans PixInsight.
+
+### Benchmark GraXpert (5 décembre 2026)
+
+Demande de l'utilisateur : « j'aimerais que tu bechmark les reglages par defaut que tu m'a mis dans les graexpert ».
+Fait : rapport `docs/benchmark/graxpert-2026-12-05.md` et script `docs/benchmark/graxpert_bench.py` ; aucune icône changée (Smoothing 0 et Subtraction confirmés).
+- Officiel — [GraXpert 4, code source](https://github.com/Dark-Matters-Astro/GraXpert) (commit « Charon », 10 octobre 2026, `background_extraction.py`, `preferences.py`) : grille IA 240 px, flou sigma 20 × smoothing puis sigma 3, smoothing 0 et Subtraction par défaut.
+- Officiel — [README GraXpert](https://github.com/Steffenhir/GraXpert) *(résumé)* : exemple en ligne de commande smoothing 0,1, Division.
+- Officiel — [Documentation Siril, GraXpert](https://siril.readthedocs.io/fr/latest/processing/graxpert.html) *(résumé)* : choix Subtraction / Division.
+- Non vérifié : comportement du vrai modèle IA (non lancé, téléchargement refusé dans la session) ; correction et modèle par défaut du module PixInsight.

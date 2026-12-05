@@ -305,7 +305,7 @@ Paramètres
 
 - **Correction** : Subtraction ; Division seulement pour un vignettage ou un gradient très fort
 
-- **Smoothing** : 0,0 (défaut) : n'influence pas le résultat du modèle IA
+- **Smoothing** : 0,0 (défaut) : flou du modèle IA (sigma 20 × s sur une grille de 240 px, plus un flou sigma 3 toujours appliqué). Benchmark du 5 décembre 2026 (`docs/benchmark/graxpert-2026-12-05.md`, code GraXpert 4 lu, IA simulée parfaite) : 0 laisse le moins de reste (lueur locale 3,5 % à s = 0 contre 16 % à 0,5) ; 0,1-0,2 seulement si le modèle creuse autour de la galaxie. Résolution du modèle trop faible pour un gradient étroit (bande de bord : ~10 % de reste) : GradientCorrection, MGC ou DBE.
 
 - **Modèle IA** : Dernière version disponible. Ni les icônes ni Gradient_auto.js ne fixent `backgroundExtractionAIModel` : le modèle par défaut du module installé est pris (non vérifié dans le module). Version : toujours le module installé sur le PC (le script crée `new GraXpert` ; l'icône est relue par le module installé) ; mise à jour par Resources > Updates (dépôt DeepSkyForge) et dans l'application GraXpert.
 
