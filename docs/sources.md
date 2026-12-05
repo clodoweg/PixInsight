@@ -1685,3 +1685,10 @@ Fait : rapport `docs/benchmark/graxpert-2026-12-05.md` et script `docs/benchmark
 - Officiel — [README GraXpert](https://github.com/Steffenhir/GraXpert) *(résumé)* : exemple en ligne de commande smoothing 0,1, Division.
 - Officiel — [Documentation Siril, GraXpert](https://siril.readthedocs.io/fr/latest/processing/graxpert.html) *(résumé)* : choix Subtraction / Division.
 - Non vérifié : comportement du vrai modèle IA (non lancé, téléchargement refusé dans la session) ; correction et modèle par défaut du module PixInsight.
+
+Puis : « Et les autres parametres ? et tu as regardé sur les sites internet? » (capture du module : Sample-Free et AI cochés). Fait : benchmark Sample-Free (algorithme réécrit, `docs/benchmark/`), recommandations sans changement d'icône.
+- Officiel — [Ticket GraXpert #258](https://github.com/Steffenhir/GraXpert/issues/258) : arguments Sample-Free du module (scale 5, smoothness 1, protect 0,05 / 0,50, simplified false, downsample 4, Subtraction) ; GraXpert 4.0.0 exigé.
+- Officiel — [Siril, sample-free](https://siril.readthedocs.io/en/latest/processing/background.html#automatic-sample-free-method) *(résumé)*.
+- Tutoriel — [GraXpertLocal](https://github.com/dkorunic/GraXpertLocal) : script PixInsight qui appelle GraXpert en ligne de commande (AI, Sample-Free) ; sans valeurs conseillées.
+- Forum — Cloudy Nights, fil PixPert *(résumé, page en 403)* : IA plus sombre, Sample-Free plus conservateur.
+- Non vérifié : comportement du module quand Sample-Free et AI sont cochés ensemble ; identifiant du paramètre Sample-Free dans l'icône.
