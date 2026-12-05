@@ -7454,6 +7454,34 @@ max($T, HaNB*a)</parameter>
    <instance class="NoOperation" version="256" id="P7_options_instance">
       <description>OPTIONS de la phase 7 — Étoiles : à utiliser seulement si besoin (la description de chaque icône dit quand). Icône de repère, sans effet.</description>
    </instance>
+   <instance class="Script" version="256" id="Opt_Fond_homogene_instance">
+      <description>OPTION — fond du ciel taché (luminosité ou couleur) sous un seuil, environ 0,10 : sur l'image étirée SANS étoiles, juste avant Fond_desature&#10;Au-dessus du seuil (nébuleuse, galaxie) rien ne change.&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Fond_homogene, mode « les deux », seuil 0,10, transition 0,04, force 0,80 : sous le seuil, le fond est remplacé par une version très floutée (MultiscaleLinearTransform, résidu après 6 couches, ~64 px) ; effet entier sous 0,08, rien au-dessus de 0,12 (seuil lu sur la luminance floutée).&#10;&#10;À RÉGLER : glisse sur l'image étirée SANS étoiles, avant Fond_desature ; double-clic puis Apply Global = fenêtre (mode, seuil, transition, force, couches, bouton Aperçu) ; copie Fond_homogene.js dans src/scripts/clodoweg.&#10;&#10;SI :&#10;- fond plastique -&gt; mode luminosité seule ou couleur seule, ou force 0,5&#10;- bord de la nébuleuse touché -&gt; seuil 0,07&#10;- taches plus grandes qui restent -&gt; couches 7</description>
+      <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Fond_homogene.js</parameter>
+      <parameter id="md5sum"></parameter>
+      <table id="parameters" rows="5">
+         <tr>
+            <td id="id">mode</td>
+            <td id="value">tout</td>
+         </tr>
+         <tr>
+            <td id="id">seuil</td>
+            <td id="value">0.10</td>
+         </tr>
+         <tr>
+            <td id="id">transition</td>
+            <td id="value">0.04</td>
+         </tr>
+         <tr>
+            <td id="id">force</td>
+            <td id="value">0.80</td>
+         </tr>
+         <tr>
+            <td id="id">couches</td>
+            <td id="value">6</td>
+         </tr>
+      </table>
+      <parameter id="information"></parameter>
+   </instance>
    <instance class="ProcessContainer" id="Opt_Boost_final_doux_instance">
       <description>OPTION — À LA PLACE de Boost_final (chemin principal), moitié moins fort (courbes c et S montées de moitié) : un petit cran de couleur sur l'image finie, sans toucher aux étoiles&#10;L encore ouverte.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur : masque de luminance SIMPLE (script Masque_auto : luminance Y de l'image elle-même, sans seuil, sans gamma, sans flou) créé sans être attaché, copie, CurvesTransformation c 0,46094 -&gt; 0,49870 et S 0,46354 -&gt; 0,50261, mélange par masque_L, copie et masque fermés.&#10;&#10;À RÉGLER : glisse sur l'image finie avec étoiles ; L (sans étoiles, étirée) doit être ouverte.&#10;&#10;SI :&#10;- fond trop boosté -&gt; s 0,15 dans le masque du conteneur (double-clic sur le conteneur)&#10;- trop fort -&gt; rapproche les points de la diagonale&#10;- étoiles colorées trop saturées (le masque simple les prend) -&gt; Boost_final_doux</description>
       <instance class="Script" version="256" enabled="true">
@@ -8420,15 +8448,16 @@ max($T,f1)</parameter>
    <icon id="E36_Contraste_GHS" instance="E36_Contraste_GHS_instance" xpos="1202" ypos="244" workspace="Workspace01"/>
    <icon id="E37_Export_TIFF" instance="E37_Export_TIFF_instance" xpos="1202" ypos="274" workspace="Workspace01"/>
    <icon id="P7_options" instance="P7_options_instance" xpos="1202" ypos="320" workspace="Workspace01"/>
-   <icon id="Opt_Boost_final_doux" instance="Opt_Boost_final_doux_instance" xpos="1202" ypos="354" workspace="Workspace01"/>
-   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1202" ypos="384" workspace="Workspace01"/>
-   <icon id="Opt_Voile_PS" instance="Opt_Voile_PS_instance" xpos="1202" ypos="414" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1202" ypos="444" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1202" ypos="474" workspace="Workspace01"/>
-   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1202" ypos="504" workspace="Workspace01"/>
-   <icon id="Opt_Export_Photoshop" instance="Opt_Export_Photoshop_instance" xpos="1202" ypos="534" workspace="Workspace01"/>
-   <icon id="Opt_Lecture_Photoshop" instance="Opt_Lecture_Photoshop_instance" xpos="1202" ypos="564" workspace="Workspace01"/>
-   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1202" ypos="594" workspace="Workspace01"/>
-   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1202" ypos="640" workspace="Workspace01"/>
-   <icon id="R_C_Etoiles_fond_rapide" instance="R_C_Etoiles_fond_rapide_instance" xpos="1202" ypos="674" workspace="Workspace01"/>
+   <icon id="Opt_Fond_homogene" instance="Opt_Fond_homogene_instance" xpos="1202" ypos="354" workspace="Workspace01"/>
+   <icon id="Opt_Boost_final_doux" instance="Opt_Boost_final_doux_instance" xpos="1202" ypos="384" workspace="Workspace01"/>
+   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1202" ypos="414" workspace="Workspace01"/>
+   <icon id="Opt_Voile_PS" instance="Opt_Voile_PS_instance" xpos="1202" ypos="444" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1202" ypos="474" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1202" ypos="504" workspace="Workspace01"/>
+   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1202" ypos="534" workspace="Workspace01"/>
+   <icon id="Opt_Export_Photoshop" instance="Opt_Export_Photoshop_instance" xpos="1202" ypos="564" workspace="Workspace01"/>
+   <icon id="Opt_Lecture_Photoshop" instance="Opt_Lecture_Photoshop_instance" xpos="1202" ypos="594" workspace="Workspace01"/>
+   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1202" ypos="624" workspace="Workspace01"/>
+   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1202" ypos="670" workspace="Workspace01"/>
+   <icon id="R_C_Etoiles_fond_rapide" instance="R_C_Etoiles_fond_rapide_instance" xpos="1202" ypos="704" workspace="Workspace01"/>
 </xpsm>

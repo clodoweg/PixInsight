@@ -6834,6 +6834,34 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
          <parameter id="information"></parameter>
       </instance>
    </instance>
+   <instance class="Script" version="256" id="Opt_Fond_homogene_instance">
+      <description>OPTION — fond du ciel taché (luminosité ou couleur) sous un seuil, environ 0,10 : sur l'image étirée SANS étoiles, juste avant Fond_desature&#10;Au-dessus du seuil (nébuleuse, galaxie) rien ne change.&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Fond_homogene, mode « les deux », seuil 0,10, transition 0,04, force 0,80 : sous le seuil, le fond est remplacé par une version très floutée (MultiscaleLinearTransform, résidu après 6 couches, ~64 px) ; effet entier sous 0,08, rien au-dessus de 0,12 (seuil lu sur la luminance floutée).&#10;&#10;À RÉGLER : glisse sur l'image étirée SANS étoiles, avant Fond_desature ; double-clic puis Apply Global = fenêtre (mode, seuil, transition, force, couches, bouton Aperçu) ; copie Fond_homogene.js dans src/scripts/clodoweg.&#10;&#10;SI :&#10;- fond plastique -&gt; mode luminosité seule ou couleur seule, ou force 0,5&#10;- bord de la nébuleuse touché -&gt; seuil 0,07&#10;- taches plus grandes qui restent -&gt; couches 7</description>
+      <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Fond_homogene.js</parameter>
+      <parameter id="md5sum"></parameter>
+      <table id="parameters" rows="5">
+         <tr>
+            <td id="id">mode</td>
+            <td id="value">tout</td>
+         </tr>
+         <tr>
+            <td id="id">seuil</td>
+            <td id="value">0.10</td>
+         </tr>
+         <tr>
+            <td id="id">transition</td>
+            <td id="value">0.04</td>
+         </tr>
+         <tr>
+            <td id="id">force</td>
+            <td id="value">0.80</td>
+         </tr>
+         <tr>
+            <td id="id">couches</td>
+            <td id="value">6</td>
+         </tr>
+      </table>
+      <parameter id="information"></parameter>
+   </instance>
    <instance class="Script" version="256" id="Opt_Fond_desature_instance">
       <description>OPTION — teinte ou violet sur le fond du ciel : sur l'image sans étoiles, avant les étoiles&#10;Dégradé autour de la nébuleuse.&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Fond_desature, réglé doux en narrowband (11 novembre 2026) : couleur du fond retirée à 80 % LOIN de la nébuleuse, de moins en moins en s'en approchant (dégradé sur environ 60 px : luminance lissée), rien sur la nébuleuse ; transition en S de + 0,02 à + 0,12 au-dessus du fond, masque lissé 8 px ; violet neutralisé avec le même dégradé.&#10;&#10;À RÉGLER : glisse sur l'image SANS étoiles finie (après NXT_final), avant Fond_auto et la recombinaison des étoiles (Etoiles_screen, ou Etoiles_reduites).&#10;&#10;SI :&#10;- voiles rouges encore touchés -&gt; Dégradé 100 à 150 px, ou Force 0,60&#10;- fond lointain encore teinté -&gt; Force 0,95&#10;- démarcation visible -&gt; Flou 15</description>
       <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Fond_desature.js</parameter>
@@ -7105,13 +7133,14 @@ max($T,f1)</parameter>
    <icon id="P7_options" instance="P7_options_instance" xpos="1259" ypos="290" workspace="Workspace01"/>
    <icon id="Opt_Boost_final_doux" instance="Opt_Boost_final_doux_instance" xpos="1259" ypos="324" workspace="Workspace01"/>
    <icon id="Opt_Boost_final" instance="Opt_Boost_final_instance" xpos="1259" ypos="354" workspace="Workspace01"/>
-   <icon id="Opt_Fond_desature" instance="Opt_Fond_desature_instance" xpos="1259" ypos="384" workspace="Workspace01"/>
-   <icon id="Opt_Fond_auto" instance="Opt_Fond_auto_instance" xpos="1259" ypos="414" workspace="Workspace01"/>
-   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1259" ypos="444" workspace="Workspace01"/>
-   <icon id="Opt_Magenta_moins" instance="Opt_Magenta_moins_instance" xpos="1259" ypos="474" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1259" ypos="504" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1259" ypos="534" workspace="Workspace01"/>
-   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1259" ypos="564" workspace="Workspace01"/>
-   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1259" ypos="594" workspace="Workspace01"/>
-   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1259" ypos="640" workspace="Workspace01"/>
+   <icon id="Opt_Fond_homogene" instance="Opt_Fond_homogene_instance" xpos="1259" ypos="384" workspace="Workspace01"/>
+   <icon id="Opt_Fond_desature" instance="Opt_Fond_desature_instance" xpos="1259" ypos="414" workspace="Workspace01"/>
+   <icon id="Opt_Fond_auto" instance="Opt_Fond_auto_instance" xpos="1259" ypos="444" workspace="Workspace01"/>
+   <icon id="Opt_Etoiles_reduites" instance="Opt_Etoiles_reduites_instance" xpos="1259" ypos="474" workspace="Workspace01"/>
+   <icon id="Opt_Magenta_moins" instance="Opt_Magenta_moins_instance" xpos="1259" ypos="504" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1259" ypos="534" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1259" ypos="564" workspace="Workspace01"/>
+   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1259" ypos="594" workspace="Workspace01"/>
+   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1259" ypos="624" workspace="Workspace01"/>
+   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1259" ypos="670" workspace="Workspace01"/>
 </xpsm>

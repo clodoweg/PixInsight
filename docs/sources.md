@@ -518,6 +518,7 @@ Narrowband, sources récentes :
 
 ## Non vérifié
 
+- Fond_homogene (5 décembre 2026) : seuil 0,10, transition 0,04, force 0,80, couches 6 = valeurs de départ ; script non testé dans PixInsight. LinearPatternSubtraction : ordre des valeurs de Background reference region non vérifié.
 - WBPP NGC 1365, second journal (4 décembre 2026) : cause de l'échec de registration inconnue ; pistes (Detection scales, Noise reduction, cache) non vérifiées.
 - RGB + HOO (4 décembre 2026) : workflow généré par combinaison du HOO et de la chaîne d'étoiles du RGB + SHO, non testé dans PixInsight.
 - Fast Integration (4 décembre 2026) : la pondération par la qualité a peut-être été ajoutée depuis 1.8.9-2 (annoncée « future version ») ; seuil d'activation automatique (150 poses) non relu dans WBPP 1.9.6.
@@ -1694,3 +1695,17 @@ Puis : « Et les autres parametres ? et tu as regardé sur les sites internet? �
 - Non vérifié : comportement du module quand Sample-Free et AI sont cochés ensemble ; identifiant du paramètre Sample-Free dans l'icône.
 
 Puis : « tu peux le decocher dans tous les process icons? » (texte de `(new GraXpert).toSource()` fourni par l'utilisateur). Fait : `backgroundExtractionSampleFree = false` dans Opt_GraXpert (6 workflows, LRGB et LHaRGB compris : accord de l'utilisateur par « tous ») et dans Gradient_auto.js (R_Gradient_auto_graxpert_rapide, T_Turbo_debut_graxpert) ; descriptions mises à jour. Point « identifiant du paramètre Sample-Free » CLOS.
+
+### Fond_homogene (5 décembre 2026)
+
+Demande de l'utilisateur : « je voudrais savoir comment homogeniser le fond du ciel (en luminance et ou en chrominance) en dessous d'une certaines valeur (genre 0.10) », puis « oui en option pour tous les process icones ». Fait : script Fond_homogene.js, option P7 dans les 6 workflows. Méthode : même principe que Taches_fond (résidu de MultiscaleLinearTransform, paramètres de la table layers non vérifiés), formules de mélange écrites ici. Seuil 0,10, transition 0,04, force 0,80 : valeurs de départ non vérifiées (Non vérifié). Non testé dans PixInsight.
+
+### Tramage (stries verticales) sur H et O, WBPP (5 décembre 2026)
+
+Question de l'utilisateur (capture HOO_etire, stries verticales) : « comment eviter le tramage que l'on voit sur la photo? », puis « et dans WBPP on peut le corriger ca? ». Réponse : LPS_UnClic exclut S, H, O (vues = L,R,G,B) et corrige des lignes ; essai à la main de LinearPatternSubtraction en colonnes sur H et O (Target is active image, Correct columns, 9 / 3 / 5). WBPP : Linear Defects Correction et liste de défauts de CosmeticCorrection, avant l'alignement ; déconseillé par des utilisateurs CMOS (artefacts, lenteur). Ordre des valeurs de Background reference region (x, y, largeur, hauteur ?) : non vérifié.
+- Tutoriel : https://telescope.live/blog/when-best-time-do-cosmetic-correction-and-linear-defect-removal
+- Tutoriel : https://telescope.live/blog/how-get-rid-black-vertical-lines-using-pixinsight
+- Tutoriel : https://telescope.live/tutorials/guide-cosmetic-correction-pixinsight-mop *(résumé)*
+- Forum : https://ssr.app.astrobin.com/forum/topic/61780/pixinsight-wbpp-strange-masterlights *(résumé)*
+- Forum : https://ssr.app.astrobin.com/forum/topic/86497/pleiades-astrophoto-pixinsight/strange-vertical-lines *(résumé)*
+- Forum : https://astrobin.com/forum/post/122324/ *(résumé)*

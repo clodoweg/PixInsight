@@ -1384,6 +1384,24 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - trop fort -> Boost_final_doux
 > - fond teinté -> Fond_desature ensuite le retire
 
+#### Opt_Fond_homogene — Script
+   script `$PXI_SRCDIR/scripts/clodoweg/Fond_homogene.js`
+   paramètres : `mode=tout`, `seuil=0.10`, `transition=0.04`, `force=0.80`, `couches=6`
+
+> OPTION — fond du ciel taché (luminosité ou couleur) sous un seuil, environ 0,10 : sur l'image étirée SANS étoiles, juste avant Fond_desature
+> Au-dessus du seuil (nébuleuse, galaxie) rien ne change.
+> 
+> LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).
+> 
+> PRÉRÉGLÉ : script Fond_homogene, mode « les deux », seuil 0,10, transition 0,04, force 0,80 : sous le seuil, le fond est remplacé par une version très floutée (MultiscaleLinearTransform, résidu après 6 couches, ~64 px) ; effet entier sous 0,08, rien au-dessus de 0,12 (seuil lu sur la luminance floutée).
+> 
+> À RÉGLER : glisse sur l'image étirée SANS étoiles, avant Fond_desature ; double-clic puis Apply Global = fenêtre (mode, seuil, transition, force, couches, bouton Aperçu) ; copie Fond_homogene.js dans src/scripts/clodoweg.
+> 
+> SI :
+> - fond plastique -> mode luminosité seule ou couleur seule, ou force 0,5
+> - bord de la nébuleuse touché -> seuil 0,07
+> - taches plus grandes qui restent -> couches 7
+
 #### Opt_Fond_desature — Script
    script `$PXI_SRCDIR/scripts/clodoweg/Fond_desature.js`
    paramètres : `debut=0.02`, `fin=0.12`, `violetFin=0.30`, `flou=8`, `force=0.80`, `lisse=true`, `portee=60`
