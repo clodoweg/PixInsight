@@ -1692,3 +1692,5 @@ Puis : « Et les autres parametres ? et tu as regardé sur les sites internet? �
 - Tutoriel — [GraXpertLocal](https://github.com/dkorunic/GraXpertLocal) : script PixInsight qui appelle GraXpert en ligne de commande (AI, Sample-Free) ; sans valeurs conseillées.
 - Forum — Cloudy Nights, fil PixPert *(résumé, page en 403)* : IA plus sombre, Sample-Free plus conservateur.
 - Non vérifié : comportement du module quand Sample-Free et AI sont cochés ensemble ; identifiant du paramètre Sample-Free dans l'icône.
+
+Puis : « tu peux le decocher dans tous les process icons? » (texte de `(new GraXpert).toSource()` fourni par l'utilisateur). Fait : `backgroundExtractionSampleFree = false` dans Opt_GraXpert (6 workflows, LRGB et LHaRGB compris : accord de l'utilisateur par « tous ») et dans Gradient_auto.js (R_Gradient_auto_graxpert_rapide, T_Turbo_debut_graxpert) ; descriptions mises à jour. Point « identifiant du paramètre Sample-Free » CLOS.

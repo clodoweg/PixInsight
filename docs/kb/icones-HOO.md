@@ -344,12 +344,12 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - vignettage -> Division
 
 #### Opt_GraXpert — GraXpert
-   backgroundExtraction=true ; smoothing=0.000 ; createBackground=false ; denoising=false ; deconvolution=false ; replaceImage=true
+   backgroundExtractionSampleFree=false ; backgroundExtraction=true ; smoothing=0.000 ; createBackground=false ; denoising=false ; deconvolution=false ; replaceImage=true
 
-> OPTION — à la place de GradientCorrection (ou de MGC + MARS) : extraction de fond par IA de GraXpert (Subtraction, smoothing 0) sur chaque master linéaire
+> OPTION — à la place de GradientCorrection (ou de MGC + MARS) : extraction de fond par IA de GraXpert (IA seule, Sample-Free décoché, Subtraction, smoothing 0) sur chaque master linéaire
 > Module DeepSkyForge et application GraXpert 4.0.0 ou plus installés.
 > 
-> PRÉRÉGLÉ : process GraXpert (module DeepSkyForge) : extraction de fond par IA, Correction Subtraction, Smoothing 0, modèle IA recommandé, image remplacée ; ni débruitage ni déconvolution.
+> PRÉRÉGLÉ : process GraXpert (module DeepSkyForge) : extraction de fond par IA seule (Sample-Free décoché), Correction Subtraction, Smoothing 0, modèle IA recommandé, image remplacée ; ni débruitage ni déconvolution.
 > 
 > À RÉGLER : glisse sur chaque master linéaire (S, H, O ; RGB aussi), à la place de GradientCorrection ; une seule fois : application GraXpert 4.0.0 ou plus installée, module ajouté par le dépôt https://pixinsight.deepskyforge.com/update/graxpert-process/.
 > 
@@ -393,7 +393,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > 
 > LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).
 > 
-> PRÉRÉGLÉ : script Gradient_auto.js, outil = graxpert : GraXpert (IA, Subtraction, smoothing 0, image remplacée) sur TOUTES les images ouvertes ; images *_stars ignorées ; une erreur n'arrête pas les autres.
+> PRÉRÉGLÉ : script Gradient_auto.js, outil = graxpert : GraXpert (IA seule, Sample-Free décoché, Subtraction, smoothing 0, image remplacée) sur TOUTES les images ouvertes ; images *_stars ignorées ; une erreur n'arrête pas les autres.
 > 
 > À RÉGLER : double-clic puis Apply Global, après R_C_Preparation_rapide, à la place de R_Gradient_auto_rapide ; ensuite la phase 3 (R_C_Lineaire_rapide).
 > 

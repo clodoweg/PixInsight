@@ -1437,7 +1437,8 @@ for _st, _rgb in ((rgbsho, True), (sho, False), (hoo, False)):
 # identifiants lus dans le module 3.1.0 : backgroundExtraction, smoothing, createBackground, denoising, deconvolution, replaceImage ;
 # correction et modèle IA par défaut), R_Gradient_auto_graxpert_rapide sous R_Gradient_auto_rapide, T_Turbo_debut_graxpert sous T_Turbo_debut
 def graxpert():
-    return M.build('GraXpert', 256, 'GraXpert', [('backgroundExtraction', True, 'v'), ('smoothing', '0.000', 'v'), ('createBackground', False, 'v'),
+    # Sample-Free décoché (benchmark et demande de l'utilisateur, 5 décembre 2026 ; identifiant lu par toSource sur son PC)
+    return M.build('GraXpert', 256, 'GraXpert', [('backgroundExtractionSampleFree', False, 'v'), ('backgroundExtraction', True, 'v'), ('smoothing', '0.000', 'v'), ('createBackground', False, 'v'),
                                                  ('denoising', False, 'v'), ('deconvolution', False, 'v'), ('replaceImage', True, 'v')])
 for _st in (rgbsho, sho, hoo):
     insert_after(_st, 'DBE', [(graxpert(), '')])
