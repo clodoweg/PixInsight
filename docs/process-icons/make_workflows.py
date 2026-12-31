@@ -202,7 +202,7 @@ def shorten(xml, prefix, base):
     drag = md5 = None
     if xml.lstrip().startswith('<instance class="ProcessContainer"'):
         # conteneur (retour de l'utilisateur) : rien ne disait de le GLISSER ; le rond Apply Global échoue avec des process natifs
-        drag = 'cont_global' if '/GC_Solver_auto.js' in xml else 'cont_scripts' if base in ('C_Lineaire_rapide', 'C_MAS_canaux_rapide', 'C_Stat_canaux_rapide', 'C_Palette_rapide', 'Turbo_palette', 'C_Continuum_prep', 'C_Continuum_fin', 'C_RGB_etoiles_rapide', 'C_H_dans_L') else 'cont'
+        drag = 'cont_global' if '/GC_Solver_auto.js' in xml else 'cont_scripts' if base in ('C_Lineaire_rapide', 'C_MAS_canaux_rapide', 'C_Stat_canaux_rapide', 'C_Palette_rapide', 'Turbo_palette', 'C_Continuum_prep', 'C_Continuum_fin', 'C_RGB_etoiles_rapide', 'C_H_dans_L', 'C_L_etoiles') else 'cont'
         if '<description>' not in xml:
             xml = re.sub(r'(<instance class="ProcessContainer" id="[^"]*">)', r'\1\n      <description></description>', xml, count=1)
     elif base in SCRIPTS and 'class="Script"' in xml:
@@ -1782,6 +1782,13 @@ for _st in (sho, hoo):
     assert _a in _x
     _x = _x.replace(_a, _a.replace('nbtorgb', 'wainwright')).replace('id="Etoiles_NB_auto_instance"', 'id="Etoiles_NB_wainwright_instance"', 1)
     insert_after(_st, 'Etoiles_NB_auto', [(('Etoiles_NB_wainwright', _x), '')])
+
+# RGB + SHO seul (demande de l'utilisateur, 31 décembre 2026 : « Dans mon SHORGB j'ai aussi du L maintenant », puis « Ajoute L étoiles ») :
+# L sert aux étoiles seulement, en options. P3 : C_L_etoiles (Apply Global) lance C_L_lineaire (celui du LRGB) sur L, garde L_stars, ferme L ;
+# P7 : Etoiles_L juste avant Etoiles_reduites / Etoiles_screen. Rapides et turbos inchangés (L y reste ouverte et linéaire).
+insert_after(rgbsho, 'Saturation_grosses', [(cont('C_L_etoiles', [lineaire_rapide('Opt_C_L_lineaire>L'), fermer('Fermer_L', 'L')]), ''),
+    (cont('C_L_lineaire', [pick(lrgb, b)[0] for b in ('BXT_L', 'NXT_L', 'SXT_L_lineaire')]), '')])
+insert_before(rgbsho, 'Etoiles_reduites', [pick(lrgb, 'Etoiles_L')])
 
 # ---------------------------------------------------------------- RGB + HOO
 # RGB + HOO (demande de l'utilisateur, 4 décembre 2026 : « un HOORGB qui fasse la même chose que le HOO et rajoute les étoiles RGB

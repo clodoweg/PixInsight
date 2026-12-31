@@ -130,6 +130,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - une étape en erreur -> lis la console, puis fais les icônes une par une
 > - pas de R, G, B ouverts -> Combinaison_RGB s'arrête : utilise le rapide du SHO sans RGB, ou le chemin principal
 > - masters décalés, bandes noires -> Crop_reference et Crop_appliquer AVANT ce conteneur
+> - tu as aussi un master L -> ouvre-le avec les autres : il est renommé L et corrigé comme R, G, B ; ensuite R_Gradient_auto_rapide, puis Opt_C_L_etoiles (P3)
 
 ### P1_turbo
 
@@ -190,6 +191,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - gradient mal retiré (O, Lune) -> fais plutôt R_C_Preparation_rapide, la phase 2 du chemin principal (MGC + MARS), puis R_C_Lineaire_rapide
 > - masters à garder -> enregistre-les AVANT : ils sont fermés sans enregistrer
 > - s'arrêter à la phase 3 -> R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un
+> - tu as aussi un master L -> ouvre-le avec les autres : il reste ouvert, linéaire, gradient retiré ; ensuite Opt_C_L_etoiles (P3)
 
 #### T_Turbo_debut_graxpert — ProcessContainer
    1. Script
@@ -247,6 +249,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - une étape échoue -> lance les icônes R_ une par une pour voir laquelle
 > - « process GraXpert absent » -> installe le module et l'application GraXpert
 > - s'arrêter à la phase 3 -> R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un
+> - tu as aussi un master L -> ouvre-le avec les autres : il reste ouvert, linéaire, gradient retiré ; ensuite Opt_C_L_etoiles (P3)
 
 ## P2_Gradient
 
@@ -690,6 +693,44 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - certaines grosses pas saturées -> taille 5, ou seuil 0,10
 > - halo pas saturé jusqu'au bord -> etendue 16
 > - pour recommencer -> Ctrl+Z sur RGB_stars
+
+#### Opt_C_L_etoiles — ProcessContainer
+   1. Script
+      script `$PXI_SRCDIR/scripts/clodoweg/Lineaire_auto.js`
+      paramètres : `etapes=Opt_C_L_lineaire>L`, `dialogue=false`
+   2. Script
+      script `$PXI_SRCDIR/scripts/clodoweg/Fermer_vues.js`
+      paramètres : `views=L`, `dialogue=false`
+
+> OPTION — tu as un master L : ses étoiles, plus nettes, serviront aux étoiles RGB
+> Étape 1 de 2, en phase 3
+> Ensuite Etoiles_L en phase 7.
+> 
+> LANCEMENT : double-clic puis Apply Global (rond bleu) ; pas en glissant (les scripts du conteneur choisissent eux-mêmes leurs vues).
+> 
+> PRÉRÉGLÉ : conteneur de scripts : Lineaire_auto lance Opt_C_L_lineaire sur L (BXT, NXT 0,60, SXT : L_stars créée, linéaire) ; Fermer_vues ferme L (sans étoiles, inutile : la nébuleuse vient du SHO).
+> 
+> À RÉGLER : L linéaire ouverte, gradient retiré (R_Gradient_auto_rapide, T_Turbo_debut, ou E##_GradientCorrection glissée sur L) ; Conteneurs-RGB-SHO chargé ; double-clic puis Apply Global (pas en glissant) ; master L enregistré avant : il est fermé sans enregistrer ; garde L_stars ouverte jusqu'à Etoiles_L (phase 7).
+> 
+> SI :
+> - vue L introuvable -> ouvre le master L et nomme-le L (Renommer_auto)
+> - L_stars pas de la même taille que RGB_stars -> masters à aligner et recadrer ensemble (Crop_reference, Crop_appliquer)
+
+#### Opt_C_L_lineaire — ProcessContainer
+   1. BlurXTerminator
+      ml_version=0 ; correct_only=false ; sharpen_stars=0.25 ; adjust_star_halos=0.00 ; nonstellar_diameter=0.0 ; auto_nonstellar_psf=true ; sharpen_nonstellar=0.50 ; lunar_planetary=false ; overlap=0.20
+   2. NoiseXTerminator
+      ml_version=0 ; denoise=0.60 ; enable_color_separation=false ; enable_frequency_separation=false ; denoise_intensity=0.90 ; denoise_color=0.90 ; denoise_high_freq=0.90 ; denoise_low_freq=0.90 ; denoise_intensity_high_freq=0.90 ; denoise_intensity_low_freq=0.90 ; denoise_color_high_freq=0.90 ; denoise_color_low_freq=0.90 ; frequency_scale=5.0 ; iterations=1 ; detail=0.15 ; overlap=0.20
+   3. StarXTerminator
+      ml_version=0 ; output_stars=true ; unscreen=false ; remove_stars=true ; remove_spikes=true ; remove_aureoles=true ; remove_reflections=true ; overlap=0.20
+
+> OPTION — lancée par C_L_etoiles (ne pas utiliser seule) : BXT, NXT et SXT sur L.
+> 
+> LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).
+> 
+> PRÉRÉGLÉ : conteneur : BXT_L, NXT_L, SXT_L_lineaire, mêmes réglages que le LRGB ; image d'étoiles L_stars gardée (linéaire).
+> 
+> À RÉGLER : rien ; lancée par C_L_etoiles ; double-clic pour voir ou changer les réglages.
 
 #### Opt_STF — ScreenTransferFunction
    interaction=SeparateChannels ; table STF (4 lignes)
@@ -1470,6 +1511,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - étoiles encore grosses -> S 0,15
 > - trop petites -> S 0,25, ou Etoiles_screen
 > - pour recommencer -> Ctrl+Z
+> - tu as un master L -> Opt_Etoiles_L juste avant (étoiles plus nettes)
 
 #### E33_Export_TIFF — Script
    script `$PXI_SRCDIR/scripts/clodoweg/Export_TIFF.js`
@@ -1603,6 +1645,26 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > - données très propres -> 0,10 à 0,11
 > - nébuleuse qui remplit le champ : regarde le fond AVANT dans la console ; au-dessus d'environ 0,20 (seuil au jugé), ce n'est pas du vrai ciel -> Ctrl+Z et saute cette étape
 
+#### Opt_Etoiles_L — Script
+   script `$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js`
+   paramètres : `etoilesL=L_stars`, `etoilesRGB=RGB_stars`, `auto=true`, `amount=6`, `partL=0.5`, `saturation=0.5`, `fermerL=true`
+
+> OPTION — tu as un master L : étoiles RGB plus nettes
+> Étape 2 de 2, après C_L_etoiles (phase 3), juste avant Etoiles_reduites (ou Etoiles_screen).
+> 
+> LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).
+> 
+> PRÉRÉGLÉ : script Etoiles_L : L_stars (étoiles de L, linéaires) étirée au niveau de RGB_stars (courbe de Star Stretch, force calculée sur la luminosité moyenne) ; luminance 0,5 × L_stars + 0,5 × luminance RGB appliquée à RGB_stars par LRGBCombination (saturation 0,5) ; couleur du RGB gardée ; L_stars fermée.
+> 
+> À RÉGLER : après NXT_dernier, juste avant Etoiles_reduites (ou Etoiles_screen) ; glisse sur n'importe quelle image (elle modifie RGB_stars) ; L_stars et RGB_stars ouvertes ; une seule fois ; Ctrl+Z sur RGB_stars pour revenir aux étoiles RGB seules ; copie Etoiles_L.js dans src/scripts/clodoweg.
+> 
+> SI :
+> - étoiles RGB seules voulues -> saute cette étape (Fermer_tout ferme L_stars à la fin)
+> - anneau blanc ou coloré autour des étoiles -> Part de L 0,3
+> - cœurs blanchis ou étoiles pâles -> Part de L 0,3, ou Saturation 0,40
+> - pas assez net -> Part de L 0,7
+> - L_stars absente -> rien n'est fait : lance C_L_etoiles (options, phase 3)
+
 #### Opt_Etoiles_screen — PixelMath
    expression = `~((~$T) * (~RGB_stars))` ; useSingleExpression=true ; clearImageCacheAndExit=false ; cacheGeneratedImages=false ; generateOutput=true ; singleThreaded=false ; optimization=true ; use64BitWorkingImage=false ; rescale=false ; rescaleLower=0 ; rescaleUpper=1 ; truncate=true ; truncateLower=0 ; truncateUpper=1 ; createNewImage=false ; showNewImage=true ; newImageId= ; newImageWidth=0 ; newImageHeight=0 ; newImageAlpha=false ; newImageColorSpace=SameAsTarget ; newImageSampleFormat=SameAsTarget
 
@@ -1614,6 +1676,7 @@ Préfixes : `E##_` chemin principal (dans l'ordre), `Opt_` option, `R_` mode rap
 > 
 > SI :
 > - autre nom d'étoiles -> corrige-le dans la formule
+> - tu as un master L -> Opt_Etoiles_L juste avant (étoiles plus nettes)
 
 #### Opt_Magenta_moins — Script
    script `$PXI_SRCDIR/scripts/clodoweg/Magenta_moins.js`

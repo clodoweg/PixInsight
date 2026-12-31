@@ -535,3 +535,18 @@ V[('RHOO', 'Turbo_debut_graxpert')] = ("conteneur, en une fois : " + _TD_RHOO % 
 V[('RHOO', 'C_Fin_rapide')] = (V[('HOO', 'C_Fin_rapide')][0], "glisse sur l'image sans étoiles après la palette (HOO_etire après NBN_HOO) ; ensuite la phase 7 au chemin principal", V[('HOO', 'C_Fin_rapide')][2])
 V[('RHOO', 'Gradient_auto_rapide')] = tuple(x.replace('RGB aussi en RGB + SHO', 'RGB aussi en RGB + HOO').replace('Combinaison_SHO (ou Combinaison_HOO)', 'Combinaison_HOO') if isinstance(x, str) else x for x in V[('NB', 'Gradient_auto_rapide')])
 NB = NB + ('RHOO',)
+
+# RGB + SHO avec un master L : étoiles seulement, en options (demande de l'utilisateur, 31 décembre 2026) ; après les copies du RGB + HOO, qui ne change pas
+V[('RSHO', 'C_L_etoiles')] = ("conteneur de scripts : Lineaire_auto lance Opt_C_L_lineaire sur L (BXT, NXT 0,60, SXT : L_stars créée, linéaire) ; Fermer_vues ferme L (sans étoiles, inutile : la nébuleuse vient du SHO)",
+    "L linéaire ouverte, gradient retiré (R_Gradient_auto_rapide, T_Turbo_debut, ou E##_GradientCorrection glissée sur L) ; Conteneurs-RGB-SHO chargé ; double-clic puis Apply Global (pas en glissant) ; master L enregistré avant : il est fermé sans enregistrer ; garde L_stars ouverte jusqu'à Etoiles_L (phase 7)",
+    ["vue L introuvable -> ouvre le master L et nomme-le L (Renommer_auto)", "L_stars pas de la même taille que RGB_stars -> masters à aligner et recadrer ensemble (Crop_reference, Crop_appliquer)"])
+V[('RSHO', 'C_L_lineaire')] = ("conteneur : BXT_L, NXT_L, SXT_L_lineaire, mêmes réglages que le LRGB ; image d'étoiles L_stars gardée (linéaire)", "rien ; lancée par C_L_etoiles ; double-clic pour voir ou changer les réglages", [])
+V[('RSHO', 'Etoiles_L')] = (S['Etoiles_L'][0], "après NXT_dernier, juste avant Etoiles_reduites (ou Etoiles_screen) ; glisse sur n'importe quelle image (elle modifie RGB_stars) ; L_stars et RGB_stars ouvertes ; une seule fois ; Ctrl+Z sur RGB_stars pour revenir aux étoiles RGB seules ; copie Etoiles_L.js dans src/scripts/clodoweg",
+    [x.replace("vérifie SXT_L_lineaire (phase 3)", "lance C_L_etoiles (options, phase 3)") for x in S['Etoiles_L'][2]])
+_L_SI = "tu as aussi un master L -> ouvre-le avec les autres : il reste ouvert, linéaire, gradient retiré ; ensuite Opt_C_L_etoiles (P3)"
+for _b in ('Turbo_debut', 'Turbo_debut_graxpert'):
+    V[('RSHO', _b)] = V[('RSHO', _b)][:2] + (V[('RSHO', _b)][2] + [_L_SI],)
+_t = V[('RSHO', 'C_Preparation_rapide')]
+V[('RSHO', 'C_Preparation_rapide')] = (_t[0], _t[1], _t[2] + ["tu as aussi un master L -> ouvre-le avec les autres : il est renommé L et corrigé comme R, G, B ; ensuite R_Gradient_auto_rapide, puis Opt_C_L_etoiles (P3)"])
+for _b in ('Etoiles_reduites', 'Etoiles_screen'):
+    V[('RSHO', _b)] = V[('RSHO', _b)][:2] + (V[('RSHO', _b)][2] + ["tu as un master L -> Opt_Etoiles_L juste avant (étoiles plus nettes)"],)

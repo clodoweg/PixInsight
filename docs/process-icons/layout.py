@@ -33,7 +33,7 @@ PHASE = {
     'Masque_L': 6, 'Masque_retirer': 6, 'Courbes': 6, 'LHE': 6, 'LHE_fin': 6, 'Boost_finition_light': 6, 'Finition_saturee': 6, 'Boost_finition': 6, 'HDRMT_50': 6, 'HDRMT_eclat': 6, 'NXT_final': 6, 'HDRMT_40': 6, 'Mode_rapide': 1, 'Turbo_debut': 1, 'Turbo_fin': 4, 'Turbo_debut_graxpert': 1,  'Turbo_palette': 4, 'GraXpert': 2, 'Gradient_auto_graxpert_rapide': 2, 'Boost_final_doux': 7, 'C_Fin_rapide': 6, 'C_Etoiles_fond_rapide': 7, 'SXT_non_lineaire': 4, 'Gradient_auto_rapide': 2, 'Solver_auto': 1, 'C_Preparation_rapide': 1, 'C_RGB_rapide': 3, 'SXT_LRGB': 5, 'C_LRGB_rapide': 5, 'C_L_rapide': 3, 'STF': 3, 'C_RGB_couleur_rapide': 3, 'C_H_rapide': 3, 'C_RGB_fin_rapide': 3, 'HDRMT_30': 6, 'Nettoyage_sans_etoiles': 6, 'Contraste_GHS': 7, 'Voile_PS': 7, 'Magenta_moins': 7, 'Fond_homogene': 7, 'Temperature_PS_5': 7, 'Temperature_PS_10': 7, 'Couleur_selective_SHO': 7, 'Couleur_selective_SHO_2': 7, 'Couleur_selective_SHO_3': 7, 'ICC_sRGB': 7, 'Export_TIFF': 7, 'Export_Photoshop': 7, 'Lecture_Photoshop': 7, 'Fermer_tout': 7, 'NXT_final_doux': 6, 'NXT_final_fort': 6, 'Fond_auto': 7, 'Fond_auto_clair': 7, 'Boost_final': 7, 'Fond_desature': 7,
     'Etoiles_RGB': 7, 'Etoiles_HOO': 7, 'NB_to_RGB_Stars': 7, 'Etoiles_HOO_synth': 7, 'Etoiles_screen': 7, 'Etoiles_L': 7, 'CorrectMagentaStars': 7, 'LinearFit_etoiles': 7, 'Etoiles_NB_auto': 7, 'Look_Lightroom': 7,
     'Etoiles_reduites': 7, 'Fermer_RGB': 4, 'Fermer_L_stars': 3, 'Fermer_continuum': 3, 'Fermer_etoiles': 7, 'MT_etoiles': 7, 'Halo_B_Gon': 7, 'Etoiles_plafond': 7, 'Saturation_grosses': 4, 'EZ_Soft_Stretch': 4, 'C_P3_rapide': 3, 'Main_continuum': 3, 'C_Ha_RGB_rapide': 3, 'NXT_dernier': 7, 'Etoiles_grosses': 7, 'Lineaire_rapide': 3, 'SCNR_etoiles_vert': 4, 'SCNR_etoiles_violet': 4, 'SXT_RGB_etire': 4, 'Sharp_USM': 6, 'C_Sharp_MMT': 6, 'C_RGB_etire_rapide': 4, 'C_RGB_etoiles_rapide': 4, 'MAS_canaux': 4, 'C_MAS_canaux_rapide': 4, 'C_Stat_canaux_rapide': 4, 'C_Palette_rapide': 5, 'C_Lineaire_rapide': 3, 'Continuum_SHO': 3, 'Copie_RGB_continuum': 3, 'SXT_RGB_continuum': 3, 'C_Continuum_prep': 3, 'C_NB_renommer': 3, 'C_Continuum_fin': 3,
-    'NBN_SHO_doux': 5, 'C_H_dans_L': 3,
+    'NBN_SHO_doux': 5, 'C_H_dans_L': 3, 'C_L_lineaire': 3, 'C_L_etoiles': 3,
     'Binning_x2': 1, 'Crop_reference': 1, 'Crop_appliquer': 1, 'H_dans_RGB_v2': 3, 'CombineHaWithRGB': 3, 'MAS': 4, 'MAS_light': 4, 'DarkStructureEnhance': 6, 'Agrandir_x2': 7,
     'Finition_LHE3': 6, 'SynthL': 1, 'SynthL_vers_L': 1, 'MAS_L': 4, 'Etoiles_NB_wainwright': 7,   # veille du 21 novembre 2026
 }
@@ -47,6 +47,8 @@ OPT = {'Fond_homogene', 'C_H_dans_L', 'Finition_LHE3', 'SynthL', 'SynthL_vers_L'
 
 
 def role(prefix, base):
+    if prefix == 'RSHO' and base in ('C_L_etoiles', 'C_L_lineaire', 'Etoiles_L'):
+        return 'opt'    # RGB + SHO : L pour les étoiles, en options (demande de l'utilisateur, 31 décembre 2026)
     if prefix in ('SHO', 'RSHO') and base in ('GHS_1_premier', 'GHS_3_fond'):
         return 'opt'    # SHO et RGB + SHO : GHS en option, Statistical_Stretch au chemin principal (demande de l'utilisateur, 20 octobre 2026)
     if prefix in NB and base == 'GHS_2_contraste':
@@ -313,6 +315,11 @@ for _p in ('SHO', 'RSHO'):
 for _p in ('SHO', 'RSHO', 'HOO'):   # turbos du début jusqu'à la palette (14 novembre 2026)
     WHEN_PREFIX[(_p, 'Turbo_debut')] = "MODE TURBO, phases 1 à 5 en un clic (préparation, gradient, phase linéaire, Statistical Stretch, palette) : masters seuls ouverts, Conteneurs du workflow chargé, double-clic puis Apply Global ; ensuite GLISSE R_C_Fin_rapide (P6) sur l'image créée"
     WHEN_PREFIX[(_p, 'Turbo_debut_graxpert')] = "comme T_Turbo_debut (phases 1 à 5) mais avec GraXpert au lieu de GradientCorrection : Lune ou gradient qui résiste ; risque d'enlever des voiles faibles"
+
+# RGB + SHO avec un master L (31 décembre 2026)
+WHEN_PREFIX[('RSHO', 'C_L_etoiles')] = "tu as un master L : ses étoiles, plus nettes, serviront aux étoiles RGB ; étape 1 de 2, en phase 3 ; ensuite Etoiles_L en phase 7"
+WHEN_PREFIX[('RSHO', 'C_L_lineaire')] = "lancée par C_L_etoiles (ne pas utiliser seule) : BXT, NXT et SXT sur L"
+WHEN_PREFIX[('RSHO', 'Etoiles_L')] = "tu as un master L : étoiles RGB plus nettes ; étape 2 de 2, après C_L_etoiles (phase 3), juste avant Etoiles_reduites (ou Etoiles_screen)"
 
 # RGB + HOO (4 décembre 2026) : textes du HOO
 for (_p, _b), _t in list(WHEN_PREFIX.items()):

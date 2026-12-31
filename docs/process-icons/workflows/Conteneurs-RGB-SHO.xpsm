@@ -375,7 +375,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <description>MODE RAPIDE, phase 1 — Préparation : MODE RAPIDE (nébuleuses, en cours) : dans chaque colonne, une icône R_ remplace les étapes du chemin principal qu'elle cite ; sans icône R_, chemin principal. Ordre : R_C_Preparation_rapide, R_Gradient_auto_rapide, R_C_Lineaire_rapide (ou les trois en un : T_Turbo_debut), puis chemin principal à partir de la phase 4. Phase 1 : R_C_Preparation_rapide (masters seuls ouverts, double-clic puis Apply Global) à la place de LinearPatternSubtraction, Renommer_auto et Solver_auto, Combinaison_RGB comprise (RGB des étoiles). Icône de repère, sans effet.</description>
    </instance>
    <instance class="ProcessContainer" id="R_C_Preparation_rapide_instance">
-      <description>MODE RAPIDE, à la place de LinearPatternSubtraction, Renommer_auto (Combinaison_RGB en RGB + SHO) et Solver_auto : masters seuls ouverts, double-clic puis Apply Global (pas en glissant : ImageSolver échoue sur une image en cours de traitement) ; ImageSolver sur le RGB seulement ; ensuite R_Gradient_auto_rapide (ou la phase 2 avec ImageSolver sur S, H, O : SPFC en a besoin).&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur : Renommer_auto (S, H, O, R, G, B d'après FILTER), LinearPatternSubtraction sur R, G, B, Combinaison_RGB (crée RGB pour les étoiles, ferme R, G, B), Solver_auto (ImageSolver sur le RGB seulement : SPCC en a besoin) ; SHO combinée en phase 3, après le gradient.&#10;&#10;À RÉGLER : masters S, H, O, R, G, B seuls ouverts ; double-clic puis Apply Global (pas en glissant) ; remplace LinearPatternSubtraction, Renommer_auto, Combinaison_RGB et Solver_auto ; ensuite R_Gradient_auto_rapide (RGB comprise), ou la phase 2 du chemin principal (ImageSolver d'abord sur les masters mono : SPFC en a besoin, le rapide ne résout que le RGB).&#10;&#10;SI :&#10;- une étape en erreur -&gt; lis la console, puis fais les icônes une par une&#10;- pas de R, G, B ouverts -&gt; Combinaison_RGB s'arrête : utilise le rapide du SHO sans RGB, ou le chemin principal&#10;- masters décalés, bandes noires -&gt; Crop_reference et Crop_appliquer AVANT ce conteneur</description>
+      <description>MODE RAPIDE, à la place de LinearPatternSubtraction, Renommer_auto (Combinaison_RGB en RGB + SHO) et Solver_auto : masters seuls ouverts, double-clic puis Apply Global (pas en glissant : ImageSolver échoue sur une image en cours de traitement) ; ImageSolver sur le RGB seulement ; ensuite R_Gradient_auto_rapide (ou la phase 2 avec ImageSolver sur S, H, O : SPFC en a besoin).&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur : Renommer_auto (S, H, O, R, G, B d'après FILTER), LinearPatternSubtraction sur R, G, B, Combinaison_RGB (crée RGB pour les étoiles, ferme R, G, B), Solver_auto (ImageSolver sur le RGB seulement : SPCC en a besoin) ; SHO combinée en phase 3, après le gradient.&#10;&#10;À RÉGLER : masters S, H, O, R, G, B seuls ouverts ; double-clic puis Apply Global (pas en glissant) ; remplace LinearPatternSubtraction, Renommer_auto, Combinaison_RGB et Solver_auto ; ensuite R_Gradient_auto_rapide (RGB comprise), ou la phase 2 du chemin principal (ImageSolver d'abord sur les masters mono : SPFC en a besoin, le rapide ne résout que le RGB).&#10;&#10;SI :&#10;- une étape en erreur -&gt; lis la console, puis fais les icônes une par une&#10;- pas de R, G, B ouverts -&gt; Combinaison_RGB s'arrête : utilise le rapide du SHO sans RGB, ou le chemin principal&#10;- masters décalés, bandes noires -&gt; Crop_reference et Crop_appliquer AVANT ce conteneur&#10;- tu as aussi un master L -&gt; ouvre-le avec les autres : il est renommé L et corrigé comme R, G, B ; ensuite R_Gradient_auto_rapide, puis Opt_C_L_etoiles (P3)</description>
       <instance class="Script" version="256" enabled="true">
          <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Renommer_auto.js</parameter>
          <parameter id="md5sum"></parameter>
@@ -721,7 +721,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <description>MODE TURBO, phase 1 — Préparation : une icône T_ enchaîne en un clic les étapes de plusieurs icônes rapides (R_) ; elle les contient, les icônes R_ ne sont pas nécessaires. Icône de repère, sans effet.</description>
    </instance>
    <instance class="ProcessContainer" id="T_Turbo_debut_instance">
-      <description>MODE TURBO, phases 1 à 5 en un clic (préparation, gradient, phase linéaire, Statistical Stretch, palette) : masters seuls ouverts, Conteneurs du workflow chargé, double-clic puis Apply Global ; ensuite GLISSE R_C_Fin_rapide (P6) sur l'image créée.&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : Renommer_auto, LinearPatternSubtraction, Combinaison_RGB, Solver_auto (RGB seulement, = R_C_Preparation_rapide) ; Gradient_auto (= R_Gradient_auto_rapide, RGB comprise) ; Lineaire_auto Combinaison_SHO, masters S, H, O fermés, Lineaire_auto C_SHO_lineaire, C_Extraction_SHO et C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT sur RGB), SHO et SHO_stars fermées (= R_C_Lineaire_rapide) ; Lineaire_auto MAS et SXT_RGB_etire sur RGB, SCNR vert sur RGB_stars, RGB fermé (= R_C_RGB_etoiles_rapide) ; résultat : S, H, O sans étoiles, linéaires, et RGB_stars étirée ; PUIS phases 4 et 5 : Statistical Stretch des canaux (Stat_canaux), combinaison (SHO_simple / HOO_simple) et NarrowbandNormalization ; résultat : SHO_etire.&#10;&#10;À RÉGLER : masters seuls ouverts (enregistrés : ils sont fermés sans enregistrer) ; Conteneurs du workflow chargé ; double-clic puis Apply Global (pas en glissant) ; ENSUITE glisse R_C_Fin_rapide (P6) sur SHO_etire, puis la phase 7.&#10;&#10;SI :&#10;- une étape échoue -&gt; la console dit laquelle ; lance les icônes R_ une par une pour voir où&#10;- gradient mal retiré (O, Lune) -&gt; fais plutôt R_C_Preparation_rapide, la phase 2 du chemin principal (MGC + MARS), puis R_C_Lineaire_rapide&#10;- masters à garder -&gt; enregistre-les AVANT : ils sont fermés sans enregistrer&#10;- s'arrêter à la phase 3 -&gt; R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un</description>
+      <description>MODE TURBO, phases 1 à 5 en un clic (préparation, gradient, phase linéaire, Statistical Stretch, palette) : masters seuls ouverts, Conteneurs du workflow chargé, double-clic puis Apply Global ; ensuite GLISSE R_C_Fin_rapide (P6) sur l'image créée.&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : Renommer_auto, LinearPatternSubtraction, Combinaison_RGB, Solver_auto (RGB seulement, = R_C_Preparation_rapide) ; Gradient_auto (= R_Gradient_auto_rapide, RGB comprise) ; Lineaire_auto Combinaison_SHO, masters S, H, O fermés, Lineaire_auto C_SHO_lineaire, C_Extraction_SHO et C_RGB_lineaire (BXT Correct Only, SPCC, BXT, NXT sur RGB), SHO et SHO_stars fermées (= R_C_Lineaire_rapide) ; Lineaire_auto MAS et SXT_RGB_etire sur RGB, SCNR vert sur RGB_stars, RGB fermé (= R_C_RGB_etoiles_rapide) ; résultat : S, H, O sans étoiles, linéaires, et RGB_stars étirée ; PUIS phases 4 et 5 : Statistical Stretch des canaux (Stat_canaux), combinaison (SHO_simple / HOO_simple) et NarrowbandNormalization ; résultat : SHO_etire.&#10;&#10;À RÉGLER : masters seuls ouverts (enregistrés : ils sont fermés sans enregistrer) ; Conteneurs du workflow chargé ; double-clic puis Apply Global (pas en glissant) ; ENSUITE glisse R_C_Fin_rapide (P6) sur SHO_etire, puis la phase 7.&#10;&#10;SI :&#10;- une étape échoue -&gt; la console dit laquelle ; lance les icônes R_ une par une pour voir où&#10;- gradient mal retiré (O, Lune) -&gt; fais plutôt R_C_Preparation_rapide, la phase 2 du chemin principal (MGC + MARS), puis R_C_Lineaire_rapide&#10;- masters à garder -&gt; enregistre-les AVANT : ils sont fermés sans enregistrer&#10;- s'arrêter à la phase 3 -&gt; R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un&#10;- tu as aussi un master L -&gt; ouvre-le avec les autres : il reste ouvert, linéaire, gradient retiré ; ensuite Opt_C_L_etoiles (P3)</description>
       <instance class="Script" version="256" enabled="true">
          <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Renommer_auto.js</parameter>
          <parameter id="md5sum"></parameter>
@@ -1234,7 +1234,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       </instance>
    </instance>
    <instance class="ProcessContainer" id="T_Turbo_debut_graxpert_instance">
-      <description>comme T_Turbo_debut (phases 1 à 5) mais avec GraXpert au lieu de GradientCorrection : Lune ou gradient qui résiste ; risque d'enlever des voiles faibles.&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : comme T_Turbo_debut, mais l'étape de gradient est GraXpert (Gradient_auto.js, outil = graxpert) au lieu de GradientCorrection ; PUIS phases 4 et 5 : Statistical Stretch des canaux (Stat_canaux), combinaison (SHO_simple / HOO_simple) et NarrowbandNormalization ; résultat : SHO_etire.&#10;&#10;À RÉGLER : masters seuls ouverts (enregistrés : ils sont fermés sans enregistrer) ; Conteneurs du workflow chargé ; double-clic puis Apply Global (pas en glissant) ; ENSUITE glisse R_C_Fin_rapide (P6) sur SHO_etire, puis la phase 7.&#10;&#10;SI :&#10;- une étape échoue -&gt; lance les icônes R_ une par une pour voir laquelle&#10;- « process GraXpert absent » -&gt; installe le module et l'application GraXpert&#10;- s'arrêter à la phase 3 -&gt; R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un</description>
+      <description>comme T_Turbo_debut (phases 1 à 5) mais avec GraXpert au lieu de GradientCorrection : Lune ou gradient qui résiste ; risque d'enlever des voiles faibles.&#10;&#10;LANCEMENT : masters seuls ouverts, double-clic puis Apply Global (rond bleu) ; pas en glissant (ImageSolver échoue sur une image en cours de traitement).&#10;&#10;PRÉRÉGLÉ : conteneur, en une fois : comme T_Turbo_debut, mais l'étape de gradient est GraXpert (Gradient_auto.js, outil = graxpert) au lieu de GradientCorrection ; PUIS phases 4 et 5 : Statistical Stretch des canaux (Stat_canaux), combinaison (SHO_simple / HOO_simple) et NarrowbandNormalization ; résultat : SHO_etire.&#10;&#10;À RÉGLER : masters seuls ouverts (enregistrés : ils sont fermés sans enregistrer) ; Conteneurs du workflow chargé ; double-clic puis Apply Global (pas en glissant) ; ENSUITE glisse R_C_Fin_rapide (P6) sur SHO_etire, puis la phase 7.&#10;&#10;SI :&#10;- une étape échoue -&gt; lance les icônes R_ une par une pour voir laquelle&#10;- « process GraXpert absent » -&gt; installe le module et l'application GraXpert&#10;- s'arrêter à la phase 3 -&gt; R_C_Preparation_rapide, R_Gradient_auto_rapide et R_C_Lineaire_rapide un par un&#10;- tu as aussi un master L -&gt; ouvre-le avec les autres : il reste ouvert, linéaire, gradient retiré ; ensuite Opt_C_L_etoiles (P3)</description>
       <instance class="Script" version="256" enabled="true">
          <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Renommer_auto.js</parameter>
          <parameter id="md5sum"></parameter>
@@ -3169,6 +3169,81 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
          </tr>
       </table>
       <parameter id="information"></parameter>
+   </instance>
+   <instance class="ProcessContainer" id="Opt_C_L_etoiles_instance">
+      <description>OPTION — tu as un master L : ses étoiles, plus nettes, serviront aux étoiles RGB&#10;Étape 1 de 2, en phase 3&#10;Ensuite Etoiles_L en phase 7.&#10;&#10;LANCEMENT : double-clic puis Apply Global (rond bleu) ; pas en glissant (les scripts du conteneur choisissent eux-mêmes leurs vues).&#10;&#10;PRÉRÉGLÉ : conteneur de scripts : Lineaire_auto lance Opt_C_L_lineaire sur L (BXT, NXT 0,60, SXT : L_stars créée, linéaire) ; Fermer_vues ferme L (sans étoiles, inutile : la nébuleuse vient du SHO).&#10;&#10;À RÉGLER : L linéaire ouverte, gradient retiré (R_Gradient_auto_rapide, T_Turbo_debut, ou E##_GradientCorrection glissée sur L) ; Conteneurs-RGB-SHO chargé ; double-clic puis Apply Global (pas en glissant) ; master L enregistré avant : il est fermé sans enregistrer ; garde L_stars ouverte jusqu'à Etoiles_L (phase 7).&#10;&#10;SI :&#10;- vue L introuvable -&gt; ouvre le master L et nomme-le L (Renommer_auto)&#10;- L_stars pas de la même taille que RGB_stars -&gt; masters à aligner et recadrer ensemble (Crop_reference, Crop_appliquer)</description>
+      <instance class="Script" version="256" enabled="true">
+         <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Lineaire_auto.js</parameter>
+         <parameter id="md5sum"></parameter>
+         <table id="parameters" rows="2">
+            <tr>
+               <td id="id">etapes</td>
+               <td id="value">Opt_C_L_lineaire&gt;L</td>
+            </tr>
+            <tr>
+               <td id="id">dialogue</td>
+               <td id="value">false</td>
+            </tr>
+         </table>
+         <parameter id="information"></parameter>
+      </instance>
+      <instance class="Script" version="256" enabled="true">
+         <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Fermer_vues.js</parameter>
+         <parameter id="md5sum"></parameter>
+         <table id="parameters" rows="2">
+            <tr>
+               <td id="id">views</td>
+               <td id="value">L</td>
+            </tr>
+            <tr>
+               <td id="id">dialogue</td>
+               <td id="value">false</td>
+            </tr>
+         </table>
+         <parameter id="information"></parameter>
+      </instance>
+   </instance>
+   <instance class="ProcessContainer" id="Opt_C_L_lineaire_instance">
+      <description>OPTION — lancée par C_L_etoiles (ne pas utiliser seule) : BXT, NXT et SXT sur L.&#10;&#10;LANCEMENT : GLISSE l'icône sur l'image (le rond Apply Global ne marche pas : les process de ce conteneur ont besoin d'une image).&#10;&#10;PRÉRÉGLÉ : conteneur : BXT_L, NXT_L, SXT_L_lineaire, mêmes réglages que le LRGB ; image d'étoiles L_stars gardée (linéaire).&#10;&#10;À RÉGLER : rien ; lancée par C_L_etoiles ; double-clic pour voir ou changer les réglages.</description>
+      <instance class="BlurXTerminator" version="256" enabled="true">
+         <parameter id="ml_version" value="0"/>
+         <parameter id="correct_only" value="false"/>
+         <parameter id="sharpen_stars" value="0.25"/>
+         <parameter id="adjust_star_halos" value="0.00"/>
+         <parameter id="nonstellar_diameter" value="0.0"/>
+         <parameter id="auto_nonstellar_psf" value="true"/>
+         <parameter id="sharpen_nonstellar" value="0.50"/>
+         <parameter id="lunar_planetary" value="false"/>
+         <parameter id="overlap" value="0.20"/>
+      </instance>
+      <instance class="NoiseXTerminator" version="256" enabled="true">
+         <parameter id="ml_version" value="0"/>
+         <parameter id="denoise" value="0.60"/>
+         <parameter id="enable_color_separation" value="false"/>
+         <parameter id="enable_frequency_separation" value="false"/>
+         <parameter id="denoise_intensity" value="0.90"/>
+         <parameter id="denoise_color" value="0.90"/>
+         <parameter id="denoise_high_freq" value="0.90"/>
+         <parameter id="denoise_low_freq" value="0.90"/>
+         <parameter id="denoise_intensity_high_freq" value="0.90"/>
+         <parameter id="denoise_intensity_low_freq" value="0.90"/>
+         <parameter id="denoise_color_high_freq" value="0.90"/>
+         <parameter id="denoise_color_low_freq" value="0.90"/>
+         <parameter id="frequency_scale" value="5.0"/>
+         <parameter id="iterations" value="1"/>
+         <parameter id="detail" value="0.15"/>
+         <parameter id="overlap" value="0.20"/>
+      </instance>
+      <instance class="StarXTerminator" version="256" enabled="true">
+         <parameter id="ml_version" value="0"/>
+         <parameter id="output_stars" value="true"/>
+         <parameter id="unscreen" value="false"/>
+         <parameter id="remove_stars" value="true"/>
+         <parameter id="remove_spikes" value="true"/>
+         <parameter id="remove_aureoles" value="true"/>
+         <parameter id="remove_reflections" value="true"/>
+         <parameter id="overlap" value="0.20"/>
+      </instance>
    </instance>
    <instance class="ScreenTransferFunction" version="256" id="Opt_STF_instance">
       <description>OPTION — n'importe quand : double-clic pour ouvrir la fenêtre ScreenTransferFunction (bouton A = auto-étirement de l'affichage, Reset pour revenir), pixels inchangés.&#10;&#10;PRÉRÉGLÉ : process ScreenTransferFunction (STF), réglage neutre ; affichage seulement, les pixels ne changent pas.&#10;&#10;À RÉGLER : double-clic sur l'icône : la fenêtre STF s'ouvre ; choisis l'image, puis A (Auto Stretch) ; lien R/G/B : bouton chaîne.&#10;&#10;SI :&#10;- revenir à l'image brute -&gt; Reset de la fenêtre STF (ou F12)&#10;- dominante de couleur à l'écran -&gt; décoche le lien R/G/B (chaîne), puis A</description>
@@ -6487,7 +6562,7 @@ Format XPSM 1.0 (PixInsight 1.9.x). Valeurs de départ : à ajuster sur tes imag
       <parameter id="overlap" value="0.20"/>
    </instance>
    <instance class="PixelMath" version="256" id="E32_Etoiles_reduites_instance">
-      <description>PRÉRÉGLÉ : S = 0,20 (Bill : 0,15) ; recombinaison screen + réduction Blanshan en une formule, sur l'image elle-même.&#10;&#10;À RÉGLER : CHEMIN PRINCIPAL (RGB + SHO, 12 novembre 2026) : glisse sur l'image sans étoiles (tmp_PS si tu es passé par Photoshop), après NXT_dernier, avant Export_TIFF ; étoiles étirées nommées RGB_stars.&#10;&#10;SI :&#10;- étoiles encore grosses -&gt; S 0,15&#10;- trop petites -&gt; S 0,25, ou Etoiles_screen&#10;- pour recommencer -&gt; Ctrl+Z</description>
+      <description>PRÉRÉGLÉ : S = 0,20 (Bill : 0,15) ; recombinaison screen + réduction Blanshan en une formule, sur l'image elle-même.&#10;&#10;À RÉGLER : CHEMIN PRINCIPAL (RGB + SHO, 12 novembre 2026) : glisse sur l'image sans étoiles (tmp_PS si tu es passé par Photoshop), après NXT_dernier, avant Export_TIFF ; étoiles étirées nommées RGB_stars.&#10;&#10;SI :&#10;- étoiles encore grosses -&gt; S 0,15&#10;- trop petites -&gt; S 0,25, ou Etoiles_screen&#10;- pour recommencer -&gt; Ctrl+Z&#10;- tu as un master L -&gt; Opt_Etoiles_L juste avant (étoiles plus nettes)</description>
       <parameter id="expression">S=0.20;
 W=~((~$T)*(~RGB_stars));
 f1= ~((~mtf(~S,W)/~mtf(~S,$T))*~$T);
@@ -7164,8 +7239,44 @@ max($T,f1)</parameter>
       </table>
       <parameter id="information"></parameter>
    </instance>
+   <instance class="Script" version="256" id="Opt_Etoiles_L_instance">
+      <description>OPTION — tu as un master L : étoiles RGB plus nettes&#10;Étape 2 de 2, après C_L_etoiles (phase 3), juste avant Etoiles_reduites (ou Etoiles_screen).&#10;&#10;LANCEMENT : glisse l'icône sur l'image = exécution directe avec ces réglages ; double-clic puis Apply Global (rond bleu) = fenêtre de réglages (choix de l'image, curseurs, aperçu, triangle pour enregistrer une nouvelle icône).&#10;&#10;PRÉRÉGLÉ : script Etoiles_L : L_stars (étoiles de L, linéaires) étirée au niveau de RGB_stars (courbe de Star Stretch, force calculée sur la luminosité moyenne) ; luminance 0,5 × L_stars + 0,5 × luminance RGB appliquée à RGB_stars par LRGBCombination (saturation 0,5) ; couleur du RGB gardée ; L_stars fermée.&#10;&#10;À RÉGLER : après NXT_dernier, juste avant Etoiles_reduites (ou Etoiles_screen) ; glisse sur n'importe quelle image (elle modifie RGB_stars) ; L_stars et RGB_stars ouvertes ; une seule fois ; Ctrl+Z sur RGB_stars pour revenir aux étoiles RGB seules ; copie Etoiles_L.js dans src/scripts/clodoweg.&#10;&#10;SI :&#10;- étoiles RGB seules voulues -&gt; saute cette étape (Fermer_tout ferme L_stars à la fin)&#10;- anneau blanc ou coloré autour des étoiles -&gt; Part de L 0,3&#10;- cœurs blanchis ou étoiles pâles -&gt; Part de L 0,3, ou Saturation 0,40&#10;- pas assez net -&gt; Part de L 0,7&#10;- L_stars absente -&gt; rien n'est fait : lance C_L_etoiles (options, phase 3)</description>
+      <parameter id="filePath">$PXI_SRCDIR/scripts/clodoweg/Etoiles_L.js</parameter>
+      <parameter id="md5sum"></parameter>
+      <table id="parameters" rows="7">
+         <tr>
+            <td id="id">etoilesL</td>
+            <td id="value">L_stars</td>
+         </tr>
+         <tr>
+            <td id="id">etoilesRGB</td>
+            <td id="value">RGB_stars</td>
+         </tr>
+         <tr>
+            <td id="id">auto</td>
+            <td id="value">true</td>
+         </tr>
+         <tr>
+            <td id="id">amount</td>
+            <td id="value">6</td>
+         </tr>
+         <tr>
+            <td id="id">partL</td>
+            <td id="value">0.5</td>
+         </tr>
+         <tr>
+            <td id="id">saturation</td>
+            <td id="value">0.5</td>
+         </tr>
+         <tr>
+            <td id="id">fermerL</td>
+            <td id="value">true</td>
+         </tr>
+      </table>
+      <parameter id="information"></parameter>
+   </instance>
    <instance class="PixelMath" version="256" id="Opt_Etoiles_screen_instance">
-      <description>ALTERNATIVE — Recombinaison simple.&#10;&#10;PRÉRÉGLÉ : ~((~$T) * (~RGB_stars)), sur l'image elle-même.&#10;&#10;À RÉGLER : À LA PLACE d'Etoiles_reduites (même endroit, après NXT_dernier) : recombinaison simple, sans réduction des étoiles ; étoiles étirées nommées RGB_stars.&#10;&#10;SI :&#10;- autre nom d'étoiles -&gt; corrige-le dans la formule</description>
+      <description>ALTERNATIVE — Recombinaison simple.&#10;&#10;PRÉRÉGLÉ : ~((~$T) * (~RGB_stars)), sur l'image elle-même.&#10;&#10;À RÉGLER : À LA PLACE d'Etoiles_reduites (même endroit, après NXT_dernier) : recombinaison simple, sans réduction des étoiles ; étoiles étirées nommées RGB_stars.&#10;&#10;SI :&#10;- autre nom d'étoiles -&gt; corrige-le dans la formule&#10;- tu as un master L -&gt; Opt_Etoiles_L juste avant (étoiles plus nettes)</description>
       <parameter id="expression">~((~$T) * (~RGB_stars))</parameter>
       <parameter id="expression1"></parameter>
       <parameter id="expression2"></parameter>
@@ -7478,10 +7589,12 @@ max($T,f1)</parameter>
    <icon id="Opt_C_Continuum_fin" instance="Opt_C_Continuum_fin_instance" xpos="469" ypos="534" workspace="Workspace01"/>
    <icon id="Opt_SCNR_etoiles_violet" instance="Opt_SCNR_etoiles_violet_instance" xpos="469" ypos="564" workspace="Workspace01"/>
    <icon id="Opt_Saturation_grosses" instance="Opt_Saturation_grosses_instance" xpos="469" ypos="594" workspace="Workspace01"/>
-   <icon id="Opt_STF" instance="Opt_STF_instance" xpos="469" ypos="624" workspace="Workspace01"/>
-   <icon id="P3_rapide" instance="P3_rapide_instance" xpos="469" ypos="670" workspace="Workspace01"/>
-   <icon id="R_C_Lineaire_rapide" instance="R_C_Lineaire_rapide_instance" xpos="469" ypos="704" workspace="Workspace01"/>
-   <icon id="R_C_RGB_etoiles_rapide" instance="R_C_RGB_etoiles_rapide_instance" xpos="469" ypos="734" workspace="Workspace01"/>
+   <icon id="Opt_C_L_etoiles" instance="Opt_C_L_etoiles_instance" xpos="469" ypos="624" workspace="Workspace01"/>
+   <icon id="Opt_C_L_lineaire" instance="Opt_C_L_lineaire_instance" xpos="469" ypos="654" workspace="Workspace01"/>
+   <icon id="Opt_STF" instance="Opt_STF_instance" xpos="469" ypos="684" workspace="Workspace01"/>
+   <icon id="P3_rapide" instance="P3_rapide_instance" xpos="469" ypos="730" workspace="Workspace01"/>
+   <icon id="R_C_Lineaire_rapide" instance="R_C_Lineaire_rapide_instance" xpos="469" ypos="764" workspace="Workspace01"/>
+   <icon id="R_C_RGB_etoiles_rapide" instance="R_C_RGB_etoiles_rapide_instance" xpos="469" ypos="794" workspace="Workspace01"/>
    <icon id="P4_Etirement" instance="P4_Etirement_instance" xpos="660" ypos="20" workspace="Workspace01"/>
    <icon id="E20_Statistical_Stretch" instance="E20_Statistical_Stretch_instance" xpos="660" ypos="80" workspace="Workspace01"/>
    <icon id="P4_options" instance="P4_options_instance" xpos="660" ypos="126" workspace="Workspace01"/>
@@ -7536,15 +7649,16 @@ max($T,f1)</parameter>
    <icon id="Opt_Fond_homogene" instance="Opt_Fond_homogene_instance" xpos="1259" ypos="384" workspace="Workspace01"/>
    <icon id="Opt_Fond_desature" instance="Opt_Fond_desature_instance" xpos="1259" ypos="414" workspace="Workspace01"/>
    <icon id="Opt_Fond_auto" instance="Opt_Fond_auto_instance" xpos="1259" ypos="444" workspace="Workspace01"/>
-   <icon id="Opt_Etoiles_screen" instance="Opt_Etoiles_screen_instance" xpos="1259" ypos="474" workspace="Workspace01"/>
-   <icon id="Opt_Magenta_moins" instance="Opt_Magenta_moins_instance" xpos="1259" ypos="504" workspace="Workspace01"/>
-   <icon id="Opt_Couleur_selective_SHO" instance="Opt_Couleur_selective_SHO_instance" xpos="1259" ypos="534" workspace="Workspace01"/>
-   <icon id="Opt_Couleur_selective_SHO_2" instance="Opt_Couleur_selective_SHO_2_instance" xpos="1259" ypos="564" workspace="Workspace01"/>
-   <icon id="Opt_Couleur_selective_SHO_3" instance="Opt_Couleur_selective_SHO_3_instance" xpos="1259" ypos="594" workspace="Workspace01"/>
-   <icon id="Opt_SCNR_SHO" instance="Opt_SCNR_SHO_instance" xpos="1259" ypos="624" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1259" ypos="654" workspace="Workspace01"/>
-   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1259" ypos="684" workspace="Workspace01"/>
-   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1259" ypos="714" workspace="Workspace01"/>
-   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1259" ypos="744" workspace="Workspace01"/>
-   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1259" ypos="790" workspace="Workspace01"/>
+   <icon id="Opt_Etoiles_L" instance="Opt_Etoiles_L_instance" xpos="1259" ypos="474" workspace="Workspace01"/>
+   <icon id="Opt_Etoiles_screen" instance="Opt_Etoiles_screen_instance" xpos="1259" ypos="504" workspace="Workspace01"/>
+   <icon id="Opt_Magenta_moins" instance="Opt_Magenta_moins_instance" xpos="1259" ypos="534" workspace="Workspace01"/>
+   <icon id="Opt_Couleur_selective_SHO" instance="Opt_Couleur_selective_SHO_instance" xpos="1259" ypos="564" workspace="Workspace01"/>
+   <icon id="Opt_Couleur_selective_SHO_2" instance="Opt_Couleur_selective_SHO_2_instance" xpos="1259" ypos="594" workspace="Workspace01"/>
+   <icon id="Opt_Couleur_selective_SHO_3" instance="Opt_Couleur_selective_SHO_3_instance" xpos="1259" ypos="624" workspace="Workspace01"/>
+   <icon id="Opt_SCNR_SHO" instance="Opt_SCNR_SHO_instance" xpos="1259" ypos="654" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_5" instance="Opt_Temperature_PS_5_instance" xpos="1259" ypos="684" workspace="Workspace01"/>
+   <icon id="Opt_Temperature_PS_10" instance="Opt_Temperature_PS_10_instance" xpos="1259" ypos="714" workspace="Workspace01"/>
+   <icon id="Opt_ICC_sRGB" instance="Opt_ICC_sRGB_instance" xpos="1259" ypos="744" workspace="Workspace01"/>
+   <icon id="Opt_Fermer_tout" instance="Opt_Fermer_tout_instance" xpos="1259" ypos="774" workspace="Workspace01"/>
+   <icon id="P7_rapide" instance="P7_rapide_instance" xpos="1259" ypos="820" workspace="Workspace01"/>
 </xpsm>

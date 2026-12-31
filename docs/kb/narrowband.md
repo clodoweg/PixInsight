@@ -61,6 +61,13 @@ Recombine en mode _screen_. S'il reste des étoiles magenta ou des halos, passe 
 ### L en plus du RGB + SHO ? (8 octobre 2026)
 Pas pour la nébuleuse en émission : le détail est dans les canaux narrowband, L (large bande) le dilue avec le fond de ciel et les étoiles ; H sert déjà de luminance (Lightness Ha dans NBN_SHO). Utile seulement pour des structures large bande (poussière, nébuleuse par réflexion, IFN, galaxies du champ), sous un ciel noir ; les étoiles viennent déjà du RGB. Sources : forum AstroBin, xiulong.it (résumés).
 
+### L pour les étoiles (RGB + SHO, options, 31 décembre 2026)
+L'utilisateur a maintenant un master L sur ses RGB + SHO ; choix : « Ajoute L étoiles ». L ne sert pas de luminance à la nébuleuse (voir ci-dessus, confirmé le 31 décembre) : il donne sa netteté aux étoiles RGB, comme en galaxies.
+- P3 options : `Opt_C_L_etoiles` (Apply Global ; après Saturation_grosses) = Lineaire_auto lance `Opt_C_L_lineaire` (BXT_L, NXT_L, SXT_L_lineaire du LRGB) sur L -> L_stars linéaire, puis L fermée.
+- P7 options : `Opt_Etoiles_L` (script et réglages des galaxies, part de L 0,5), après NXT_dernier, avant Etoiles_reduites / Etoiles_screen.
+- L ouverte dès le début : LinearPatternSubtraction, Solver_auto (chemin principal), Gradient_auto la traitent déjà ; rapides et turbos inchangés, L en sort ouverte et linéaire. Gradient au chemin principal : GradientCorrection glissée sur L (suffisant pour des étoiles ; raisonnement, non testé).
+- Pas dans le RGB + HOO (non demandé). Poussières (LRGB sans étoiles mélangé au SHO) : proposé, pas fait. Non testé dans PixInsight.
+
 ### Couleurs RGB + SHO : deux standards superposés
 Nébuleuse au standard SHO, étoiles au standard LRGB (jamais vertes ni magenta). Il reste à vérifier que les deux s'accordent.
 

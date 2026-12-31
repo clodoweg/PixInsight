@@ -1709,3 +1709,12 @@ Question de l'utilisateur (capture HOO_etire, stries verticales) : « comment ev
 - Forum : https://ssr.app.astrobin.com/forum/topic/61780/pixinsight-wbpp-strange-masterlights *(résumé)*
 - Forum : https://ssr.app.astrobin.com/forum/topic/86497/pleiades-astrophoto-pixinsight/strange-vertical-lines *(résumé)*
 - Forum : https://astrobin.com/forum/post/122324/ *(résumé)*
+
+### L dans le RGB + SHO : étoiles (31 décembre 2026)
+
+Demande de l'utilisateur : « Dans mon SHORGB j'ai aussi du L maintenant. On peut en faire quelquechose ? quelles sont les choses qui sont faites sur les forums de reference? », puis « Ajoute L étoiles ». Fait : options Opt_C_L_etoiles, Opt_C_L_lineaire (P3) et Opt_Etoiles_L (P7) dans Conteneurs-RGB-SHO seul ; réglages repris du LRGB.
+- Tutoriel : https://utahdesertremote.com/simplifying-the-process-of-combining-rgb-and-narrowband-data/ (Jett Peters, 2 septembre 2024) : poussières et émission : mélanger RGB et narrowband par CombineRGBAndNarrowband ; exemple HOO, sans L.
+- Tutoriel : https://scopetrader.com/adding-luminance-the-missing-layer-for-sharper-astrophotography/ (Richard Harris, 18 juin 2025, lu en partie) : L large bande déconseillé sur les nébuleuses en émission avec pollution lumineuse ou Lune ; luminance synthétique, Ha d'abord.
+- Forum : https://app.astrobin.com/forum/topic/127747/adding-luminance-to-sho-narrowband *(résumé)* : L déconseillé sur du SHO, pseudo-luminance H + O + S.
+- Forum : https://app.astrobin.com/forum/topic/103662/how-to-best-combine-rgb-and-sho-data-on-california-nebula *(résumé)* : SHO et RGB traités à part.
+- Non vérifié : aucune source sur L réservé aux étoiles d'un RGB + SHO (raisonnement : L et RGB sont tous deux large bande) ; non testé dans PixInsight ; part de L 0,5 reprise des galaxies.
